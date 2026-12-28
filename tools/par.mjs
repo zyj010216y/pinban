@@ -1,0 +1,3 @@
+// 并行跑一批打法：node tools/par.mjs 局数 词汇量 '{"发字参数"}' 打法…
+import { execFile } from 'node:child_process'; const [G, v, deal, ...m] = process.argv.slice(2); let i = 0; const out = []; const next = () => { if (i >= m.length) return; const k = i++; return new Promise(r => execFile('node', [new URL('./s2.mjs', import.meta.url).pathname, G, v, m[k], deal], { timeout: 80000 }, (e, so, se) => { out[k] = so.trim() || `${m[k]} ${e?.killed ? '超时' : String(se).slice(0, 200)}`; r(next()); })); };
+const t = Date.now(); await Promise.all([...Array(8)].map(next)); console.log(out.join('\n')); console.log(((Date.now() - t) / 1000).toFixed(0) + ' 秒');

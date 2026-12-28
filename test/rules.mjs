@@ -1,0 +1,17 @@
+// 规则测试：node test/rules.mjs
+import assert from 'node:assert/strict'; import fs from 'node:fs'; import { makeBook, lit, groups, worth, uniq, sweep } from '../src/core.js'; import { makeDealer } from '../src/deal.js';
+const book = makeBook(JSON.parse(fs.readFileSync(new URL('../src/book.json', import.meta.url), 'utf8'))), B = (...a) => { const b = new Array(16).fill(0); for (const [c, s] of a) b[c] = book.get(s); return b; }, W = (b, o = -1) => lit(book, b, o).map(x => book.words[x.i].w).sort(), idx = w => book.words.findIndex(x => x.w === w); let n = 0; const t = (name, f) => { f(); n++; console.log('✓', name); };
+t('横着竖着都认，斜着和倒着不认', () => { assert.deepEqual(W(B([4, 'p:re'], [5, 'r:port'])), ['report']); assert.deepEqual(W(B([1, 'p:re'], [5, 'r:port'])), ['report']); assert.deepEqual(W(B([4, 'r:port'], [5, 'p:re'])), []); assert.deepEqual(W(B([0, 'p:re'], [5, 'r:port'])), []); });
+t('换行不算连着', () => assert.deepEqual(W(B([3, 'p:re'], [4, 'r:port'])), []));
+t('长词盖过短词：reporter 不再另算 report', () => assert.deepEqual(W(B([4, 'p:re'], [5, 'r:port'], [6, 's:er'])), ['reporter']));
+t('二三四块 10、40、160', () => { for (const [b, p] of [[B([0, 'p:re'], [1, 'r:port']), 10], [B([0, 'p:re'], [1, 'r:port'], [2, 's:er']), 40], [B([0, 'p:pro'], [1, 'r:port'], [2, 's:ion'], [3, 's:al']), 160]]) assert.equal(worth(groups(lit(book, b))[0].L), p); });
+t('共用一块字的连成一组，几个词乘几', () => { const G = groups(lit(book, B([4, 'p:re'], [5, 'r:port'], [6, 's:er'], [1, 'p:ex']))); assert.equal(G.length, 1); assert.equal(worth(G[0].L), 100); });
+t('没连着的各印各的', () => assert.equal(groups(lit(book, B([0, 'p:re'], [1, 'r:port'], [14, 'r:act'], [15, 's:ion']))).length, 2));
+t('同一个词在一组里只算一次', () => { const G = groups(lit(book, B([0, 'p:re'], [1, 'r:act'], [4, 'r:act'], [5, 's:ive']))); assert.equal(G[0].L.length, 4); assert.equal(uniq(G[0].L).length, 2); assert.equal(worth(G[0].L), 40); });
+t('订单三倍', () => assert.equal(worth(groups(lit(book, B([0, 'r:act'], [1, 's:ion'])))[0].L, idx('action')), 30));
+t('订单一交，旁边的废字清走，别的亮着的词不动', () => { const b = B([4, 'r:act'], [5, 's:ion'], [6, 'p:de'], [1, 'p:dis'], [8, 'p:re'], [9, 'r:port'], [15, 'p:ex']), L = lit(book, b), g = groups(L).find(g => g.L.some(x => x.i === idx('action'))); assert.deepEqual(sweep(b, g.m, L).sort(), [1, 6]); });
+t('拼写自己会变：create + ion = creation，supply + er = supplier', () => { assert.deepEqual(W(B([0, 'r:create'], [1, 's:ion'])), ['creation']); assert.deepEqual(W(B([0, 'p:sup'], [1, 'r:ply'], [2, 's:er'])), ['supplier']); });
+t('发字：一千步不出错，能存能续', () => { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; let D = makeDealer(book, r); D.start(new Array(16).fill(0)); const b = new Array(16).fill(0); for (let i = 0; i < 1000; i++) { const x = D.draw(b, []); assert.ok(book.tiles[x]); b[i % 16] = i % 3 ? x : 0; if (i % 7 === 0) D.tick(b, []); if (i % 200 === 0) D = makeDealer(book, r, {}, JSON.parse(JSON.stringify(D.save()))); } });
+t('订单不出“拆开讲不通”的词', () => { let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, D = makeDealer(book, r); D.start(new Array(16).fill(0)); for (let i = 0; i < 400; i++) { const o = D.newOrder(new Array(16).fill(0), []); if (o) assert.ok(!book.words[o.i].x, book.words[o.i].w); D.draw(new Array(16).fill(0), []); } });
+t('每个词都有中文、有读音文件', () => { for (const w of book.words) { assert.ok(/[一-鿿]/.test(w.zh) && w.zh.length <= 8, w.w); assert.ok(fs.existsSync(new URL(`../site/a/${w.w.toLowerCase()}.mp3`, import.meta.url)), w.w); } });
+console.log(n, '条全过');

@@ -1,0 +1,30 @@
+// 发字：手边常备几个词根，前后缀按“跟这几个词根能拼出多少常用词”来发；隔一阵换一个词根。开头手松，越往后越紧。
+export const DEAL = { k0: 3, k1: 6, grow: 20, use0: .78, use1: .1, warm: 8, ramp: 62, ext: .6, rank0: 4500, rank1: 14000, life: 5, mix: [.34, .33, .33], order: 14, help: .22 };
+export function makeDealer(book, rand, opt = {}, from = null) {
+  const O = { ...DEAL, ...opt }, T = book.tiles, roots = lv => T.filter(t => t && t.k === 'r' && t.lv === lv).map(t => t.id); let step = from ? from.step : 0, order = from ? from.order : null, memo = null; const active = from ? from.active.slice() : [], used = new Map(from ? from.used : []), past = from ? from.past.slice() : [], done = new Set(from ? from.done : []);
+  const at = () => Math.min(1, Math.max(0, step - O.warm) / O.ramp), rank = () => O.rank0 + (O.rank1 - O.rank0) * at(), kNow = () => Math.min(O.k1, O.k0 + Math.floor(step / O.grow)), gw = r => (r < 2000 ? 1 : r < 5000 ? .7 : r < 9000 ? .4 : .2);
+  const pick = (a, w) => { let s = 0; for (const x of a) s += w(x); let x = rand() * s; for (const y of a) { x -= w(y); if (x <= 0) return y; } return a[a.length - 1]; };
+  const fam = r => book.byRoot.get(r).filter(o => book.words[o.i].r <= rank());
+  // 挑新词根：先眼熟的，后生僻的；尽量跟手边的词根共用前后缀，拼起来才纵横都通
+  function newRoot() { memo = null; const lv = step < O.grow ? 1 : step < O.grow * 2.5 ? (rand() < .45 ? 1 : 2) : rand() < .2 ? 1 : rand() < .55 ? 2 : 3, ok = r => !active.includes(r) && fam(r).length >= 4; let c = roots(lv).filter(r => ok(r) && !past.slice(-12).includes(r)); if (!c.length) c = [1, 2, 3].flatMap(roots).filter(ok);
+    const aff = new Set(active.flatMap(r => fam(r).flatMap(o => o.ids.filter(x => x !== r)))); const r = pick(c, r => 1 + (aff.size ? 2 * new Set(fam(r).flatMap(o => o.ids.filter(x => aff.has(x)))).size : new Set(fam(r).flatMap(o => o.ids)).size)); active.push(r); used.set(r, 0); past.push(r); return r; }
+  /** 眼下每块字该发多少：词根一份，前后缀按能拼出的常用词算 */
+  function weights() { if (memo && memo.step === step) return memo.w; const w = new Map(), a = new Map(); let sp = 0, ss = 0; for (const r of active) for (const o of fam(r)) for (const x of o.ids) if (x !== r) { const v = gw(book.words[o.i].r) / (o.n - 1); a.set(x, (a.get(x) || 0) + v); T[x].k === 'p' ? (sp += v) : (ss += v); } for (const r of active) w.set(r, O.mix[0] / active.length); for (const [x, v] of a) w.set(x, T[x].k === 'p' ? O.mix[1] * v / (sp || 1) : O.mix[2] * v / (ss || 1)); memo = { step, w: [...w] }; return memo.w; }
+  /** 这块字放到版面上，最多能让几块的词亮起来 */
+  function useful(b, t) { let m = 0; for (let c = 0; c < 16; c++) { if (b[c]) continue; for (let k = 0; k < 2; k++) { const s0 = k ? c & 3 : c & 12, d = k ? 4 : 1, p = k ? c >> 2 : c & 3, v = [b[s0], b[s0 + d], b[s0 + 2 * d], b[s0 + 3 * d]]; if (!(p && v[p - 1] || p < 3 && v[p + 1])) continue; v[p] = t; for (const x of book.line(v[0], v[1], v[2], v[3])) if (p >= x.s && p < x.s + x.n && book.words[x.o.i].r <= rank() * 1.3) m = Math.max(m, x.n); } } return m; }
+  function draw(b, hand) { step++; while (active.length < kNow()) newRoot(); const W = weights(), w = ([t, v]) => v * (hand.includes(t) ? .1 : 1) / (1 + 1.2 * b.filter(x => x === t).length);
+    if (order && rand() < O.help) { const o = book.words[order.i].keys[0], need = o.ids.filter(t => !hand.includes(t) && !b.includes(t)); if (need.length) return need[Math.floor(rand() * need.length)]; }
+    if (rand() < O.use0 + (O.use1 - O.use0) * at()) { const c = W.map(([t, v]) => [t, v, useful(b, t)]).filter(x => x[2] > 1); const l = c.filter(x => x[2] > 2); if (l.length && rand() < O.ext) return pick(l, x => w(x) + .004)[0]; if (c.length) return pick(c, w)[0]; } return pick(W, w)[0]; }
+  /** 下一块各字的真实机会（给会打的人和测试用） */
+  function dist(b, hand) { const W = weights().map(([t, v]) => [t, v * (hand.includes(t) ? .1 : 1), useful(b, t)]), S = a => a.reduce((s, x) => s + x[1], 0) || 1, u = O.use0 + (O.use1 - O.use0) * at(), c = W.filter(x => x[2] > 1), l = c.filter(x => x[2] > 2), sw = S(W), sc = S(c), sl = S(l); return W.map(([t, v, n]) => [t, c.length ? (1 - u) * v / sw + (n > 1 ? u * (l.length ? (1 - O.ext) * v / sc + (n > 2 ? O.ext * v / sl : 0) : v / sc) : 0) : v / sw]); }
+  /** 出一张新订单：手边词根里的常用词，只给中文 */
+  function newOrder(b, hand) { const seen = new Set(b.concat(hand)), all = active.flatMap(r => fam(r)), zh = new Map(); for (const o of all) { const w = book.words[o.i]; if (!zh.has(w.zh)) zh.set(w.zh, new Set()); zh.get(w.zh).add(o.i); } const on = new Set(); for (let j = 0; j < 4; j++) { for (const x of book.line(b[j * 4], b[j * 4 + 1], b[j * 4 + 2], b[j * 4 + 3])) on.add(x.o.i); for (const x of book.line(b[j], b[j + 4], b[j + 8], b[j + 12])) on.add(x.o.i); }
+    // 只出手边词根里的常用词；中文撞车的、已经亮着的不出
+    const c = all.filter(o => o.n < 4 && !done.has(o.i) && !on.has(o.i) && book.words[o.i].a && !book.words[o.i].x && book.words[o.i].r <= Math.max(4000, rank() * .7) && zh.get(book.words[o.i].zh).size === 1 && (!order || order.i !== o.i)); if (!c.length) return (order = null); const o = pick(c, o => gw(book.words[o.i].r) * (o.n === 3 ? .8 : 1) * (1 + o.ids.filter(x => seen.has(x)).length)); order = { i: o.i, left: O.order }; return order; }
+  const api = { start(b) { while (active.length < O.k0) newRoot(); const h = []; while (h.length < 3) h.push(draw(b, h)); step = 0; memo = null; return h; }, draw, dist, weights, active, newOrder,
+    /** 每走一步订单少一格，到头就换；返回刚过期的那张 */
+    tick(b, hand) { if (!order) { newOrder(b, hand); return null; } if (--order.left > 0) return null; const o = order; done.add(o.i); newOrder(b, hand); return o; },
+    printed(L) { let hit = false; for (const x of L) { if (order && x.i === order.i) { hit = true; done.add(x.i); order = null; } const r = x.o.root; if (!used.has(r)) continue; used.set(r, used.get(r) + 1); if (used.get(r) >= O.life && active.includes(r)) { active.splice(active.indexOf(r), 1); newRoot(); } } return hit; },
+    get order() { return order; }, set order(v) { order = v; }, get step() { return step; }, fork: rnd => makeDealer(book, rnd, opt, { step, order: order && { ...order }, active, used, past, done }), save: () => ({ step, order, active: active.slice(), used: [...used], past: past.slice(), done: [...done] }) };
+  return api;
+}

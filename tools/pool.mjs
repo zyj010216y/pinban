@@ -1,0 +1,8 @@
+// 拼版用的字块：前缀、词根、后缀。写法就是字面，一块一个。词根分三档：1 最眼熟，先上；3 最难，后上。
+export const PRE = { re: '再、回', in: '里、不', im: '进、不', ex: '出', de: '下、离', con: '一起', com: '一起', pro: '向前', per: '透、全', pre: '先', trans: '跨过', dis: '分、不', sub: '下', sup: '从下', at: '朝', ad: '朝', as: '朝', ap: '朝', ac: '朝', un: '不', inter: '之间', over: '过头', op: '对着', ob: '对着', ab: '离开', en: '使', e: '出', se: '分开', co: '一起', a: '在、朝', mis: '错', di: '分开', dif: '分开', ef: '出', af: '朝', of: '朝', suf: '从下', suc: '接着', uni: '一', super: '上面', sus: '从下', em: '使', out: '出', multi: '多', cor: '一起', col: '一起', enter: '中间', intro: '向里', ag: '朝' };
+export const SUF = { ion: '名', ation: '名', ive: '形', or: '人、物', er: '人、物', al: '形', ly: '副', able: '能', ment: '名', ance: '名', ence: '名', ent: '形', ant: '形', ate: '动', ful: '满', less: '无', ure: '名', ity: '名', ous: '形', y: '形', ee: '人', age: '名', ual: '形', ness: '名', ist: '人', ize: '动', ify: '动', ible: '能', ish: '动', ic: '形' };
+export const ROOT = {
+  1: { act: '做', form: '形状', port: '搬运', press: '压', view: '看', play: '玩', sign: '记号', cover: '盖', use: '用', part: '部分', turn: '转', count: '数', place: '放', move: '动', pay: '付' },
+  2: { spect: '看', vent: '来', ject: '扔', tract: '拉', pose: '放', duct: '引', duce: '引', lect: '选、读', mit: '送', miss: '送', cept: '拿', fer: '带', tain: '握住', serve: '保留、服务', vise: '看', fine: '尽头', tend: '伸', sist: '站', ply: '折', prove: '证明', press: '压', dict: '说', ploy: '折', cess: '走', create: '造' },
+  3: { struct: '建', verse: '转', fect: '做', sent: '感觉', gress: '步', posit: '放', tribute: '给', scribe: '写', script: '写', rupt: '破', spire: '呼吸', quire: '求', clude: '关', sume: '拿', mand: '命令', ceive: '拿', mote: '动', tent: '伸、握', tense: '拉紧', pend: '挂', solve: '解开', volve: '滚', stant: '站', operate: '操作' },
+};
