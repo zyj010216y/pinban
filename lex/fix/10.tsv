@@ -1,0 +1,14 @@
+tentative	o=-	why=先试着来，还没定死
+tentatively	o=-	why=先试着来，还没定死
+debilitate	zh=拖垮、让人虚弱
+paralyse	zh=让人瘫痪
+juvenile	zh=少年的、幼稚的
+knockoff	o=o
+decided	zh=明显的、明确的
+liable	zh=有责任、难免的
+sustain	zh=维持、遭受
+tenure	zh=任期、终身教职
+remedy	zh=疗法、补救办法
+# 上面最后五条：词库给这几个词配的例句，用的是「明显的寒意」「旧水管容易爆」「受了轻伤」「拿到终身教职」「治感冒的法子」，原来的中文对不上
+# 下面几处字块意思印得不对，拆法不用动，请在 sense.tsv 里分开：kind 善良 unkindly；lie 说谎 liar belie；light 轻 lightly lightweight lightness ultralight（lighten 是轻、亮都有）；lead 铅 leaded leaden unleaded；last 最后 lastly；lay 俗人 layman
+# attain attainable attainment unattainable 的 tain 来自拉丁语 tangere「碰」，不是「握住」；allay 的 al- 原是古英语 a-（往下、去掉），不是「朝」。也请在 sense.tsv 里分开

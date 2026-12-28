@@ -1,0 +1,4 @@
+overextend	zh=揽得太多
+masterpiece	why=原是工匠拿来评上师傅的那件活
+# masterpiece 原来的讲法「大师手里出来的一件」跟来历对不上：这个词是行会里工匠交上去、评得上师傅的那件活，后来才泛指杰作
+# 下面几处字块意思印得不对，拆法不用动，请在 sense.tsv 里分开：er 更 lower；ism 名 mechanism metabolism；lin 亚麻 linen（lining 已经是亚麻）

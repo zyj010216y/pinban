@@ -1,0 +1,6 @@
+overnight	zh=过夜、一夜之间
+namely	why=直接报出名字，说的就是它
+antecedent	zh=前身、前事
+mineral	zh=矿物、矿物质
+# overnight、antecedent、mineral：词库给这几个词配的例句，用的是「住了一晚」「现代机器的前身」「博物馆里的矿物」，原来的中文对不上
+# 下面几处字块意思印得不对，拆法不用动，请在 sense.tsv 里分开：ish 动 nourish nourishment；ism 名 organism microorganism；miser 守财奴 miserly

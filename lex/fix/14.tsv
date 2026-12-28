@@ -1,0 +1,9 @@
+event	zh=事件、活动
+gesture	zh=手势、姿态
+displacement	zh=移位、被迫搬离
+preacher	zh=牧师、布道人
+postmortem	zh=尸检、事后复盘
+regiment	zh=军队的团
+# gesture、displacement、postmortem：词库给这几个词配的例句，用的是「善意的姿态」「被迫搬离家园」「赛后复盘」，原来的中文对不上
+# preacher 是讲道的人，传教士是另一个词；regiment 是团，兵团是更大的编制
+# 下面几处字块意思印得不对，拆法不用动，请在 sense.tsv 里分开：ish 动 demolish relinquish replenish；pod 随身听 podcast；cast 播 podcast；proof 样稿 proofreading

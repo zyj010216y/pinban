@@ -1,0 +1,958 @@
+# 引擎和发音词典重音对不上的词，逐个判的：E 听引擎的，C 听词典的，其余是自己写的 ARPAbet。overhaul 这类动词的重音由程序挪到后半
+aberdeen	C
+absolutist	E
+accountability	E
+accredit	E
+adductor	E
+aftershave	E
+agriculturalist	C
+alabaster	C
+alliteration	E
+alternate	C
+alternately	C
+alternation	E
+amin	C
+amine	AH0 M IY1 N
+amir	C
+amortize	C
+anatomist	C
+anecdotal	C
+annul	E
+annulment	E
+antagonistic	C
+antimatter	E
+apotheosis	C
+applicable	C
+aquamarine	C
+arbitrarily	E
+arboretum	C
+archbishop	E
+archenemy	E
+archetypal	E
+archival	C
+archrival	E
+aromatherapy	AH0 R OW2 M AH0 TH EH1 R AH0 P IY0
+assay	AE1 S EY2
+attitudinal	C
+auctioneer	C
+audiovisual	C
+authoritatively	C
+autocrat	C
+autoimmune	E
+autoworker	AO1 T OW0 W ER2 K ER0
+autumnal	C
+aver	E
+backdate	C
+backseat	E
+ballgame	E
+banal	C
+beautician	E
+bemusement	E
+beneficence	C
+beneficent	B AH0 N EH1 F IH0 S AH0 N T
+bibliographic	E
+bimonthly	C
+biomass	C
+biosphere	C
+bisexuality	C
+bivalve	C
+biweekly	C
+cabaret	C
+canard	C
+capitulation	C
+carcinogen	C
+catamaran	C
+celebratory	E
+centenary	C
+centrifugal	S EH0 N T R IH1 F Y AH0 G AH0 L
+chastise	C
+circulation	E
+circumcision	C
+circumscribe	E
+circumstantial	C
+circumvent	C
+clarinetist	C
+coaxial	E
+coeducational	E
+cogeneration	E
+collate	C
+colonialist	C
+colonnade	C
+combatant	C
+cometary	C
+commandant	E
+commissar	C
+commissary	C
+compensatory	C
+compositor	K AH0 M P AA1 Z IH0 T ER0
+concord	C
+concorde	C
+conditionality	C
+conifer	C
+consort	C
+contraband	C
+contrarian	C
+contravene	E
+conventioneer	C
+coprocessor	E
+cornet	C
+corollary	C
+counteract	E
+counterclockwise	C
+covalent	K OW2 V EY1 L AH0 N T
+covariance	K OW2 V EH1 R IY0 AH0 N S
+covert	C
+cyclone	E
+debonair	C
+debug	C
+decadence	C
+decadent	C
+decoy	E
+dehydrate	C
+demerit	C
+demonstrably	C
+deportee	C
+desecrate	E
+deserter	E
+designee	C
+destitution	E
+detainee	C
+detox	C
+developmental	C
+developmentally	D IH0 V EH2 L AH0 P M EH1 N T AH0 L IY0
+digester	E
+dilate	C
+diocese	C
+dislocate	C
+dislocation	E
+dissect	C
+distal	C
+distributable	D IH0 S T R IH1 B Y AH0 T AH0 B AH0 L
+doctrinal	C
+downbeat	E
+downwind	C
+duration	E
+duress	E
+editorialist	C
+educative	EH1 JH AH0 K EY2 T IH0 V
+effrontery	C
+effusive	E
+eland	C
+elephantine	C
+elongate	C
+emir	C
+endpoint	C
+enlistee	C
+entourage	C
+environmentalism	E
+epicurean	C
+escapee	C
+espy	E
+exploiter	E
+exponent	E
+expressionless	E
+extermination	C
+extramarital	C
+extrapolation	C
+faraway	C
+fifteenth	C
+figuratively	E
+figurine	C
+flamboyant	C
+forlornly	F ER0 L AO1 R N L IY0
+fourfold	E
+fragmentary	C
+germane	C
+gestate	C
+headfirst	E
+headmistress	C
+headquarter	C
+heterosexuality	C
+hierarchically	E
+homogeneity	C
+homogenize	C
+homosexuality	C
+honeymooner	C
+honoree	C
+hormonal	E
+humidifier	C
+hygienist	HH AY0 JH IY1 N IH0 S T
+hypermarket	C
+hypertrophy	HH AY0 P ER1 T R AH0 F IY0
+iconoclast	C
+idealistic	C
+illustrative	C
+immanence	C
+immanent	C
+impactor	IH0 M P AE1 K T ER0
+imperialistic	C
+implantable	E
+impliedly	IH0 M P L AY1 IH0 D L IY0
+imprecise	E
+impressionistic	C
+improver	E
+inapplicable	C
+inasmuch	IH2 N AH0 Z M AH1 CH
+incantation	E
+individualism	E
+individualist	E
+infestation	E
+infield	C
+infielder	C
+infighting	C
+initiator	E
+inky	C
+inquisitor	C
+insecure	E
+insightful	E
+instrumentality	C
+insubstantial	C
+intercity	E
+intercom	C
+intercourse	C
+interdict	C
+internecine	E
+internist	C
+interplay	C
+interpolation	E
+interviewee	C
+intramural	C
+inverness	C
+investigative	C
+irremediable	C
+lacan	C
+legerdemain	C
+lemonade	E
+lessee	C
+licensee	C
+locator	C
+longitudinal	C
+malcontent	C
+materialistic	C
+materiality	C
+metastasize	C
+microclimate	C
+microcomputer	C
+micrometer	C
+midsection	C
+minicomputer	E
+minutely	M AY0 N UW1 T L IY0
+misanthrope	C
+miscalculation	E
+miscellany	C
+misdeed	E
+misfire	C
+modeller	E
+monoclonal	C
+monopolistic	C
+montage	C
+mortification	M AO2 R T IH0 F IH0 K EY1 SH AH0 N
+mountaineer	E
+multiparty	E
+multiplex	C
+multiplier	C
+municipality	C
+musicality	C
+mutate	C
+naturalization	E
+neoconservative	C
+neoliberal	C
+neoliberalism	N IY2 OW0 L IH1 B ER0 AH0 L IH2 Z AH0 M
+neolithic	E
+neonatal	C
+noncommercial	E
+noncommittal	E
+nondescript	E
+northeastern	C
+obverse	E
+omnipresent	C
+onstage	C
+operationally	E
+outboard	C
+outclass	C
+outdoorsman	E
+outfield	C
+outfielder	C
+outflank	C
+outflow	C
+outlying	C
+outpace	C
+outpatient	C
+outperform	C
+outplacement	C
+outreach	C
+outshine	AW2 T SH AY1 N
+outsize	C
+outsmart	C
+outtake	C
+outweigh	C
+overabundance	E
+overboard	C
+overburden	C
+overcapacity	E
+overcharge	C
+overeat	C
+overemphasize	C
+overflight	C
+overhang	C
+overhaul	C
+overhear	C
+overheat	C
+overkill	C
+overland	C
+overpass	C
+overpay	C
+overplay	C
+overproduce	C
+overproduction	E
+overreach	C
+overreact	C
+override	C
+overripe	E
+overseer	C
+overshadow	C
+overshoot	C
+overspend	C
+overstate	C
+overstep	C
+overstuff	C
+overtax	C
+overturn	C
+overvalue	C
+oxidative	AA1 K S IH0 D EY2 T IH0 V
+paramilitary	C
+paranormal	C
+parishioner	C
+parochialism	C
+patriarchal	C
+payee	C
+picturesque	E
+polymorphism	C
+postdoctoral	P OW2 S T D AA1 K T ER0 AH0 L
+postmodern	C
+postmodernism	C
+postmodernist	P OW2 S T M AA1 D ER0 N IH0 S T
+postnatal	C
+potboiler	E
+practicality	C
+preamble	E
+preceptor	E
+preempt	E
+preexist	E
+prefab	C
+pretense	E
+pristine	E
+procreation	P R OW2 K R IY0 EY1 SH AH0 N
+programmable	C
+prospector	C
+prosthesis	P R AA0 S TH IY1 S IH0 S
+protagonist	C
+protester	C
+protestor	P R OW1 T EH2 S T ER0
+psychotherapist	C
+psychotherapy	C
+puree	C
+qualitatively	E
+quantifiable	E
+quantitatively	E
+reacquire	C
+reactivate	E
+readmit	C
+realisable	C
+realisation	E
+realization	E
+reapply	E
+rearm	E
+reawaken	C
+rebus	C
+receptivity	E
+recognizable	E
+recourse	C
+refit	C
+rehab	C
+rehabilitative	E
+relocate	C
+relocation	E
+remake	C
+rematch	C
+remit	C
+remunerate	E
+replay	E
+repudiation	C
+respirator	C
+retort	E
+retrial	C
+retrofit	C
+retrograde	C
+retry	C
+returnee	C
+revaluation	E
+rever	E
+rewind	E
+rotator	R OW1 T EY2 T ER0
+roundtable	C
+sacramental	E
+sensationalize	E
+sentimentality	C
+sexuality	C
+singularity	E
+sociality	E
+southeastern	C
+steroid	E
+subcompact	C
+subcontract	C
+subcontractor	C
+subdivision	C
+subsection	C
+subsidence	C
+substandard	C
+substantive	C
+substantively	C
+substation	C
+superbly	E
+superconductor	C
+superficial	C
+superhero	E
+superhighway	E
+superhuman	C
+supernova	C
+superpower	E
+superstar	E
+technicality	C
+telemarketer	T EH1 L AH0 M AA2 R K IH0 T ER0
+telephony	E
+theatricality	C
+tormentor	E
+trilateral	C
+tripartite	C
+triumphal	C
+triumphalism	T R AY0 AH1 M F AH0 L IH2 Z AH0 M
+trustee	C
+trusteeship	C
+unborn	E
+underage	E
+underbelly	C
+underbrush	C
+underclass	C
+undercoat	C
+underdog	C
+underemployed	E
+underfunded	E
+undergrad	C
+undergrowth	C
+underhanded	E
+underpass	C
+underpin	C
+underprivileged	E
+undershirt	C
+underside	C
+undersized	E
+understaffed	E
+understate	C
+understatement	E
+understudy	C
+undertaker	C
+undertone	C
+undertow	C
+underutilized	E
+undervalue	C
+underwater	E
+underweight	E
+underwood	C
+underwrite	E
+universality	C
+unjustifiable	C
+unnecessarily	E
+unpaved	E
+upbeat	C
+uphill	E
+uplift	C
+upstanding	E
+upstate	E
+upstream	E
+vegetative	E
+verbally	E
+videocassette	E
+viet	C
+violator	C
+violinist	C
+vituperative	C
+wellbeing	C
+whereas	C
+wherein	C
+worthwhile	E
+addressee	C
+administratively	E
+archduke	E
+bereave	C
+biotech	C
+chlorophyll	C
+choleric	K AA1 L ER0 IH0 K
+clairvoyance	C
+clairvoyant	C
+coagulation	E
+condensate	C
+convalesce	C
+convoluted	C
+cryogenic	E
+decrement	E
+degas	E
+dehydrated	C
+denouement	D EY2 N UW0 M AA1 N
+diurnal	C
+dossier	E
+dressage	C
+entrancing	E
+exculpate	EH1 K S K AH0 L P EY2 T
+extant	C
+forbearance	C
+friable	F R AY1 AH0 B AH0 L
+frustrating	C
+frustratingly	C
+gazetteer	G AE2 Z AH0 T IH1 R
+genealogical	JH IY2 N IY0 AH0 L AA1 JH IH0 K AH0 L
+genocidal	E
+goatee	E
+goodnight	E
+hieroglyph	E
+hippopotamus	C
+hydrocarbon	C
+hypersensitivity	E
+inconspicuously	E
+interlocking	E
+interloper	C
+ionosphere	AY0 AA1 N AH0 S F IH2 R
+jurisprudence	C
+juxtapose	C
+maladroit	C
+masquerade	C
+melodrama	C
+microscopy	M AY0 K R AA1 S K AH0 P IY0
+naysayer	E
+nonchalance	E
+optometrist	C
+orchestral	C
+outgoing	C
+outgrowth	C
+outspoken	E
+outwit	E
+overbearing	E
+overgrowth	C
+overpowering	E
+overriding	E
+penumbra	C
+personification	C
+podiatrist	C
+polygamy	C
+prospecting	E
+puerile	P Y UH1 R AH0 L
+purloin	C
+purvey	C
+quintessence	C
+recluse	E
+representational	C
+uncouth	AH0 N K UW1 TH
+underbid	E
+undercurrent	C
+undercut	E
+undergarment	C
+understated	E
+undiagnosed	AH0 N D AY2 AH0 G N OW1 S T
+upbraid	E
+updraft	C
+vicissitude	C
+whomever	C
+abjure	AE0 B JH UH1 R
+absolve	AH0 B Z AA1 L V
+abuser	AH0 B Y UW1 Z ER0
+abysmal	AH0 B IH1 Z M AH0 L
+accretion	AH0 K R IY1 SH AH0 N
+accursed	AH0 K ER1 S T
+acerbic	E
+advisee	AH0 D V AY2 Z IY1
+alchemist	E
+altruism	AE1 L T R UW0 IH2 Z AH0 M
+analogical	AE2 N AH0 L AA1 JH IH0 K AH0 L
+antenatal	AE2 N T IY0 N EY1 T AH0 L
+anteroom	AE1 N T IY0 R UW2 M
+antiquarian	AE2 N T AH0 K W EH1 R IY0 AH0 N
+apartheid	AH0 P AA1 R T AY2 T
+apiary	EY1 P IY0 EH2 R IY0
+apostasy	AH0 P AA1 S T AH0 S IY0
+appendicitis	E
+apposite	AE1 P AH0 Z IH0 T
+apposition	AE2 P AH0 Z IH1 SH AH0 N
+aquatic	E
+arbitrage	AA1 R B IH0 T R AA2 ZH
+archangel	AA1 R K EY2 N JH AH0 L
+archipelago	AA2 R K AH0 P EH1 L AH0 G OW2
+armoury	AA1 R M ER0 IY0
+arrhythmia	AH0 R IH1 DH M IY0 AH0
+arrhythmic	AH0 R IH1 DH M IH0 K
+artisan	AA1 R T IH0 Z AH0 N
+artisanal	AA0 R T IH1 Z AH0 N AH0 L
+asexual	E
+assiduous	AH0 S IH1 JH UW0 AH0 S
+assiduously	AH0 S IH1 JH UW0 AH0 S L IY0
+assignee	AH0 S AY2 N IY1
+attributional	AE2 T R AH0 B Y UW1 SH AH0 N AH0 L
+audiogram	AO1 D IY0 OW0 G R AE2 M
+backstreet	E
+barroom	B AA1 R R UW2 M
+beachy	B IY1 CH IY0
+bereavement	B IH0 R IY1 V M AH0 N T
+bibliographical	E
+bibliophile	B IH1 B L IY0 AH0 F AY2 L
+bifurcate	E
+bilingualism	B AY0 L IH1 NG G W AH0 L IH2 Z AH0 M
+binational	B AY0 N AE1 SH AH0 N AH0 L
+bipartisan	B AY0 P AA1 R T IH0 Z AH0 N
+bluesy	B L UW1 Z IY0
+busload	E
+cabinetmaker	K AE1 B AH0 N AH0 T M EY2 K ER0
+cardiologist	K AA2 R D IY0 AA1 L AH0 JH IH0 S T
+caricature	E
+cataclysm	E
+causality	E
+causation	K AO0 Z EY1 SH AH0 N
+causative	K AO1 Z AH0 T IH0 V
+ceaselessly	E
+cellist	CH EH1 L IH0 S T
+centrality	E
+centripetal	S EH0 N T R IH1 P AH0 T AH0 L
+centurion	S EH0 N CH UH1 R IY0 AH0 N
+chalkboard	CH AO1 K B AO2 R D
+charismatic	K EH2 R IH0 Z M AE1 T IH0 K
+chary	E
+cheesy	CH IY1 Z IY0
+choosy	CH UW1 Z IY0
+clumsily	E
+coeval	K OW2 IY1 V AH0 L
+coffeepot	K AO1 F IY0 P AA2 T
+collagen	E
+collectivity	K AA2 L EH0 K T IH1 V AH0 T IY0
+columnar	K AH0 L AH1 M N ER0
+conjure	K AA1 N JH ER0
+consensual	E
+consignee	K AA2 N S AY0 N IY1
+contemplative	K AH0 N T EH1 M P L AH0 T IH0 V
+cornstarch	K AO1 R N S T AA2 R CH
+corporeal	K AO0 R P AO1 R IY0 AH0 L
+correlative	K AH0 R EH1 L AH0 T IH0 V
+coterminous	K OW2 T ER1 M AH0 N AH0 S
+courgette	K UH0 R ZH EH1 T
+crosswind	K R AO1 S W IH2 N D
+damnable	D AE1 M N AH0 B AH0 L
+declamation	D EH2 K L AH0 M EY1 SH AH0 N
+declination	D EH2 K L AH0 N EY1 SH AH0 N
+definer	D IH0 F AY1 N ER0
+delectation	D IY2 L EH0 K T EY1 SH AH0 N
+deliciously	E
+departmental	D IY2 P AA0 R T M EH1 N T AH0 L
+derisive	E
+derisory	D IH0 R AY1 S ER0 IY0
+dieter	E
+diffuser	D IH0 F Y UW1 Z ER0
+disembodied	D IH2 S IH0 M B AA1 D IY0 D
+disembody	D IH2 S IH0 M B AA1 D IY0
+disinformation	D IH2 S IH0 N F ER0 M EY1 SH AH0 N
+disquisition	D IH2 S K W AH0 Z IH1 SH AH0 N
+doorknob	E
+dramatist	E
+drowsiness	D R AW1 Z IY0 N AH0 S
+earthen	ER1 TH AH0 N
+eclogue	EH1 K L AO2 G
+egotist	IY1 G AH0 T IH0 S T
+emaciate	IH0 M EY1 SH IY0 EY2 T
+emaciated	IH0 M EY1 SH IY0 EY2 T IH0 D
+emaciation	IH0 M EY2 SH IY0 EY1 SH AH0 N
+emasculate	IH0 M AE1 S K Y AH0 L EY2 T
+endgame	C
+epochal	EH1 P AH0 K AH0 L
+equable	EH1 K W AH0 B AH0 L
+equine	E
+equinox	E
+espionage	E
+essentialism	IH0 S EH1 N SH AH0 L IH2 Z AH0 M
+estuarine	EH1 S CH UW0 AH0 R AY2 N
+evaporative	IH0 V AE1 P ER0 EY2 T IH0 V
+exaltation	EH2 G Z AO0 L T EY1 SH AH0 N
+excise	E
+excretion	IH0 K S K R IY1 SH AH0 N
+exhumation	EH2 K S HH Y UW0 M EY1 SH AH0 N
+exhume	E
+existentialism	EH2 G Z IH0 S T EH1 N SH AH0 L IH2 Z AH0 M
+existentialist	EH2 G Z IH0 S T EH1 N SH AH0 L IH0 S T
+expat	EH1 K S P AE2 T
+expostulate	IH0 K S P AA1 S CH AH0 L EY2 T
+expropriate	EH0 K S P R OW1 P R IY0 EY2 T
+exquisitely	EH0 K S K W IH1 Z IH0 T L IY0
+externality	EH2 K S T ER0 N AE1 L AH0 T IY0
+extractor	IH0 K S T R AE1 K T ER0
+extremism	E
+exuberantly	IH0 G Z UW1 B ER0 AH0 N T L IY0
+factotum	F AE0 K T OW1 T AH0 M
+falsehood	E
+familiarity	E
+familiarly	F AH0 M IH1 L Y ER0 L IY0
+ferocity	F AH0 R AA1 S AH0 T IY0
+feverishly	F IY1 V ER0 IH0 SH L IY0
+fiancee	F IY2 AA0 N S EY1
+fibroid	F AY1 B R OY2 D
+fibrous	F AY1 B R AH0 S
+finale	F IH0 N AE1 L IY0
+forgo	C
+franchisee	F R AE2 N CH AY0 Z IY1
+fulsome	F UH1 L S AH0 M
+fungicide	F AH1 N JH AH0 S AY2 D
+gallstone	G AO1 L S T OW2 N
+genealogy	E
+genomic	JH IY0 N OW1 M IH0 K
+genomics	JH IY0 N OW1 M IH0 K S
+grantee	G R AE2 N T IY1
+gratuity	G R AH0 T UW1 AH0 T IY0
+habituate	HH AH0 B IH1 CH UW0 EY2 T
+handsomely	HH AE1 N S AH0 M L IY0
+hedonism	HH IY1 D AH0 N IH2 Z AH0 M
+hedonist	HH IY1 D AH0 N IH0 S T
+henceforward	HH EH2 N S F AO1 R W ER0 D
+herbaceous	ER0 B EY1 SH AH0 S
+herbalist	ER1 B AH0 L IH0 S T
+herbed	ER1 B D
+herder	E
+hereinafter	HH IH2 R IH0 N AE1 F T ER0
+husbandry	HH AH1 Z B AH0 N D R IY0
+immature	E
+immodest	IH0 M AA1 D AH0 S T
+impetuous	IH0 M P EH1 CH UW0 AH0 S
+impious	IH1 M P IY0 AH0 S
+imposture	IH0 M P AA1 S CH ER0
+impracticality	IH0 M P R AE2 K T AH0 K AE1 L AH0 T IY0
+impudent	IH1 M P Y AH0 D AH0 N T
+inappropriately	E
+incarnation	IH2 N K AA0 R N EY1 SH AH0 N
+inconspicuous	IH2 N K AH0 N S P IH1 K Y UW0 AH0 S
+incorporeal	IH2 N K AO0 R P AO1 R IY0 AH0 L
+incredulity	IH2 N K R IH0 D UW1 L AH0 T IY0
+incursion	IH0 N K ER1 ZH AH0 N
+indictable	IH0 N D AY1 T AH0 B AH0 L
+indigence	IH1 N D IH0 JH AH0 N S
+indigent	C
+individuality	IH2 N D IH0 V IH2 JH UW0 AE1 L AH0 T IY0
+indivisible	IH2 N D IH0 V IH1 Z AH0 B AH0 L
+inexcusable	IH2 N IH0 K S K Y UW1 Z AH0 B AH0 L
+inexplicable	E
+ingrate	IH1 N G R EY2 T
+inhalation	E
+inquisition	IH2 N K W AH0 Z IH1 SH AH0 N
+instantaneously	E
+instep	IH1 N S T EH2 P
+integrative	IH1 N T AH0 G R EY2 T IH0 V
+interlocutor	IH2 N T ER0 L AA1 K Y AH0 T ER0
+intermediary	IH2 N T ER0 M IY1 D IY0 EH2 R IY0
+interpolate	E
+interpretative	IH0 N T ER1 P R AH0 T EY2 T IH0 V
+interrogative	IH2 N T ER0 AA1 G AH0 T IH0 V
+intrapersonal	IH2 N T R AH0 P ER1 S AH0 N AH0 L
+involuntarily	E
+irrevocably	IH0 R EH1 V AH0 K AH0 B L IY0
+lamentation	L AE2 M AH0 N T EY1 SH AH0 N
+languor	L AE1 NG G ER0
+lazily	E
+leisurely	E
+licensure	L AY1 S AH0 N SH ER0
+linearity	L IH2 N IY0 EH1 R AH0 T IY0
+luminosity	L UW2 M AH0 N AA1 S AH0 T IY0
+luxuriant	L AH0 G ZH UH1 R IY0 AH0 N T
+magnetosphere	M AE0 G N IY1 T AH0 S F IH2 R
+makeover	E
+maladjustment	M AE2 L AH0 JH AH1 S T M AH0 N T
+maleficent	M AH0 L EH1 F AH0 S AH0 N T
+marinade	E
+matchup	M AE1 CH AH2 P
+measly	M IY1 Z L IY0
+meteoroid	M IY1 T IY0 ER0 OY2 D
+minutia	M AH0 N UW1 SH IY0 AH0
+monstrously	M AA1 N S T R AH0 S L IY0
+mortgagee	M AO2 R G IH0 JH IY1
+mulish	M Y UW1 L IH0 SH
+multiverse	M AH1 L T IH0 V ER2 S
+naivety	N AA0 IY1 V AH0 T IY0
+nativism	N EY1 T IH0 V IH2 Z AH0 M
+nativist	N EY1 T IH0 V IH0 S T
+necropolis	N AH0 K R AA1 P AH0 L IH0 S
+nestling	N EH1 S T L IH0 NG
+neuronal	N UH0 R OW1 N AH0 L
+neurotransmitter	N UH2 R OW0 T R AE0 N Z M IH1 T ER0
+nobly	E
+nonpareil	N AA2 N P ER0 EH1 L
+nonpartisan	N AA2 N P AA1 R T IH0 Z AH0 N
+nosebleed	N OW1 Z B L IY2 D
+nostalgic	N AA0 S T AE1 L JH IH0 K
+nuptial	N AH1 P SH AH0 L
+obdurate	AA1 B D ER0 AH0 T
+oligarch	E
+omniscience	AA0 M N IH1 SH AH0 N S
+outbuilding	AW1 T B IH2 L D IH0 NG
+outfall	AW1 T F AO2 L
+overdo	E
+overemphasis	OW2 V ER0 EH1 M F AH0 S IH0 S
+overhand	OW1 V ER0 HH AE2 N D
+overspill	OW1 V ER0 S P IH2 L
+pancreatitis	P AE2 NG K R IY0 AH0 T AY1 T IH0 S
+panegyric	P AE2 N AH0 JH IH1 R IH0 K
+parenthesis	P AH0 R EH1 N TH AH0 S IH0 S
+parochial	P AH0 R OW1 K IY0 AH0 L
+partisanship	P AA1 R T IH0 Z AH0 N SH IH2 P
+patronize	P EY1 T R AH0 N AY2 Z
+patronizing	P EY1 T R AH0 N AY2 Z IH0 NG
+pedagogic	P EH2 D AH0 G AA1 JH IH0 K
+pedagogical	P EH2 D AH0 G AA1 JH IH0 K AH0 L
+pedagogy	P EH1 D AH0 G OW2 JH IY0
+pellucid	P AH0 L UW1 S AH0 D
+perquisite	P ER1 K W AH0 Z IH0 T
+physicality	F IH2 Z IH0 K AE1 L AH0 T IY0
+physiotherapist	F IH2 Z IY0 OW0 TH EH1 R AH0 P IH0 S T
+physiotherapy	F IH2 Z IY0 OW0 TH EH1 R AH0 P IY0
+piebald	P AY1 B AO2 L D
+piquant	P IY1 K AH0 N T
+plebeian	P L AH0 B IY1 AH0 N
+pollster	P OW1 L S T ER0
+polygamist	P AH0 L IH1 G AH0 M IH0 S T
+porcine	P AO1 R S AY2 N
+porosity	P AH0 R AA1 S AH0 T IY0
+posthumous	P AA1 S CH AH0 M AH0 S
+postoperative	P OW2 S T AA1 P ER0 AH0 T IH0 V
+postoperatively	P OW2 S T AA1 P ER0 AH0 T IH0 V L IY0
+postscript	E
+posttest	P OW1 S T T EH2 S T
+postural	P AA1 S CH ER0 AH0 L
+potentiality	P AH0 T EH2 N SH IY0 AE1 L AH0 T IY0
+premarital	E
+prepossessing	P R IY2 P AH0 Z EH1 S IH0 NG
+prerequisite	P R IY0 R EH1 K W AH0 Z AH0 T
+prescience	P R EH1 SH AH0 N S
+prescient	P R EH1 SH AH0 N T
+presumption	P R IH0 Z AH1 M P SH AH0 N
+presumptive	P R IH0 Z AH1 M P T IH0 V
+presumptuous	P R IH0 Z AH1 M P CH UW0 AH0 S
+prismatic	P R IH0 Z M AE1 T IH0 K
+privatize	E
+probity	P R OW1 B AH0 T IY0
+procreate	P R OW1 K R IY0 EY2 T
+procreative	P R OW1 K R IY0 EY2 T IH0 V
+procurator	P R AA1 K Y ER0 EY2 T ER0
+profusely	P R AH0 F Y UW1 S L IY0
+prohibition	P R OW2 AH0 B IH1 SH AH0 N
+prosaic	P R OW0 Z EY1 IH0 K
+prosocial	P R OW2 S OW1 SH AH0 L
+provenance	P R AA1 V AH0 N AH0 N S
+psychosocial	S AY2 K OW0 S OW1 SH AH0 L
+pugnacious	E
+pulsar	E
+purposive	P ER1 P AH0 S IH0 V
+putter	P AH1 T ER0
+querulous	K W EH1 R AH0 L AH0 S
+rabid	R AE1 B IH0 D
+radiocarbon	R EY2 D IY0 OW0 K AA1 R B AH0 N
+radiotherapy	R EY2 D IY0 OW0 TH EH1 R AH0 P IY0
+rangy	R EY1 N JH IY0
+rapacious	R AH0 P EY1 SH AH0 S
+rapprochement	R AE2 P R OW2 SH M AA1 N
+raspberry	R AE1 Z B EH2 R IY0
+recitative	R EH2 S AH0 T AH0 T IY1 V
+recondite	C
+recuse	R IH0 K Y UW1 Z
+refiner	R IH0 F AY1 N ER0
+reflectivity	R IY2 F L EH0 K T IH1 V AH0 T IY0
+rehouse	R IY2 HH AW1 Z
+relearn	R IY2 L ER1 N
+remarry	E
+remonstrance	R IH0 M AA1 N S T R AH0 N S
+renege	R IH0 N EH1 G
+repartee	R EH2 P ER0 T IY1
+requisition	R EH2 K W AH0 Z IH1 SH AH0 N
+rescission	R IH0 S IH1 ZH AH0 N
+reside	R IH0 Z AY1 D
+resiliency	R IH0 Z IH1 L Y AH0 N S IY0
+resister	R IH0 Z IH1 S T ER0
+resistive	R IH0 Z IH1 S T IH0 V
+resistivity	R IH2 Z IH0 S T IH1 V AH0 T IY0
+resistor	R IH0 Z IH1 S T ER0
+resound	E
+resumption	R IH0 Z AH1 M P SH AH0 N
+resurrect	R EH2 Z ER0 EH1 K T
+resurrection	R EH2 Z ER0 EH1 K SH AH0 N
+reuse	E
+rollicking	R AA1 L IH0 K IH0 NG
+rosebud	R OW1 Z B AH2 D
+rosette	E
+sacrilegious	E
+salesperson	S EY1 L Z P ER2 S AH0 N
+saleswoman	S EY1 L Z W UH2 M AH0 N
+scarecrow	E
+secondee	S EH2 K AH0 N D IY1
+sepulchral	S AH0 P AH1 L K R AH0 L
+seraphic	S AH0 R AE1 F IH0 K
+shoebox	E
+sinuous	E
+skier	E
+slavishly	E
+sloth	S L AO1 TH
+sociocultural	S OW2 S IY0 OW0 K AH1 L CH ER0 AH0 L
+somatic	E
+somberly	S AA1 M B ER0 L IY0
+spontaneity	E
+subaltern	S AH0 B AO1 L T ER0 N
+subnational	S AH0 B N AE1 SH AH0 N AH0 L
+suborn	S AH0 B AO1 R N
+subsume	S AH0 B S UW1 M
+sunup	S AH1 N AH2 P
+superfluity	S UW2 P ER0 F L UW1 AH0 T IY0
+superfluous	E
+supervisory	S UW2 P ER0 V AY1 Z ER0 IY0
+suppliant	S AH1 P L IY0 AH0 N T
+syrupy	S IH1 R AH0 P IY0
+systematize	S IH1 S T AH0 M AH0 T AY2 Z
+tauten	T AO1 T AH0 N
+teardrop	T IH1 R D R AA2 P
+terrine	T AH0 R IY1 N
+therefrom	DH EH2 R F R AH1 M
+torturous	T AO1 R CH ER0 AH0 S
+townspeople	T AW1 N Z P IY2 P AH0 L
+traduce	T R AH0 D UW1 S
+transferee	T R AE2 N S F ER0 IY1
+transplantation	T R AE2 N S P L AE0 N T EY1 SH AH0 N
+tricycle	E
+tutelage	T UW1 T AH0 L IH0 JH
+unctuous	E
+underhand	AH1 N D ER0 HH AE2 N D
+unfamiliarity	E
+unidimensional	Y UW2 N IH0 D IH0 M EH1 N SH AH0 N AH0 L
+unprepossessing	AH2 N P R IY0 P AH0 Z EH1 S IH0 NG
+unregenerate	AH2 N R IH0 JH EH1 N ER0 AH0 T
+unstructured	E
+untoward	E
+usefully	Y UW1 S F AH0 L IY0
+usurer	Y UW1 ZH ER0 ER0
+usurpation	Y UW2 S ER0 P EY1 SH AH0 N
+usury	Y UW1 ZH ER0 IY0
+venous	V IY1 N AH0 S
+vestigial	V EH0 S T IH1 JH IY0 AH0 L
+vicarage	V IH1 K ER0 IH0 JH
+votary	V OW1 T ER0 IY0
+vulgarity	E
+wanly	W AA1 N L IY0
+wearily	E
+wearisome	W IH1 R IY0 S AH0 M
+willowy	E
+windbag	W IH1 N D B AE2 G
+windbreak	W IH1 N D B R EY2 K
+windpipe	W IH1 N D P AY2 P
+windswept	W IH1 N D S W EH2 P T
+wiry	W AY1 R IY0
+wisecrack	W AY1 Z K R AE2 K
+wizened	W IH1 Z AH0 N D
+yearling	E
+zealously	E
+pasty	P EY1 S T IY0

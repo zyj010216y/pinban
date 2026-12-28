@@ -1,0 +1,5 @@
+selective	zh=有选择性的
+abrasive	zh=粗糙的、研磨的
+violent	zh=暴力的、猛烈的
+# violent：词卡上的例句是「猛烈的暴风雨」，原来的中文没盖住
+# delectable 的 lect 来自拉丁语 lacere「引诱」，不是「选、读」。词已经标了讲不通，字块要印意思的话请在 sense.tsv 里分开

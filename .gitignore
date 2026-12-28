@@ -1,3 +1,11 @@
 node_modules/
 raw/
 .DS_Store
+__pycache__/
+lex/cand.json
+lex/in/
+lex/ex.json
+lex/ex/*.in.tsv
+lex/faces/*
+!lex/faces/*.fix.tsv
+lex/left.txt

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>拼版 · 活字报试印</title>
-<meta name="description" content="四乘四的版面，拿词根、前后缀拼英文单词。">
+<title>拼版 · 活字报</title>
+<meta name="description" content="拿词根、前后缀拼英文单词：一万多个词按期编好，印过的隔几天自动回来复习。">
 <meta name="theme-color" content="#EBE1CA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
@@ -13,25 +13,35 @@
 <link rel="preload" href="f/PBRoman-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css?%V%">
 </head>
-<body>
-<main id="app">
-  <header class="paper">
-    <div class="mast"><h1>拼版</h1><span>活字报试印</span><div class="ops"><button id="snd" type="button">声音开</button><button id="again" type="button">重来</button></div></div>
+<body class="boot">
+<div id="boot"><p>正在排字……</p></div>
+<main class="page" data-p="home" hidden></main>
+<main class="page" data-p="case" hidden></main>
+<main class="page" data-p="i" hidden></main>
+<main class="page" data-p="proof" hidden></main>
+<main class="page" data-p="quiz" hidden></main>
+<main class="page" data-p="help" hidden></main>
+<main class="page" data-p="set" hidden></main>
+<main class="page end" data-p="end" hidden></main>
+<main class="page" data-p="play" id="app" hidden>
+  <header class="paper" id="paper">
+    <div class="mast"><h1>拼版</h1><span id="what"></span><div class="ops"><button id="snd" type="button">声音开</button><button id="quit" type="button">头版</button></div></div>
     <div class="desk">
       <div class="score"><b id="pts">0</b><span id="best"></span></div>
       <div class="order" id="order"></div>
     </div>
-    <p class="line" id="line"></p>
+    <div class="lines"><p class="line" id="line"></p><p class="note" id="note"></p></div>
+    <p class="prog" id="prog"></p>
     <ol class="log" id="log"></ol>
   </header>
   <section class="bed" id="bed">
     <div class="board" id="board" role="grid" aria-label="版面"><i class="reg a"></i><i class="reg b"></i><i class="reg c"></i><i class="reg d"></i><div id="slots"></div><div id="faces"></div><div id="joins"></div><div id="txts"></div><div id="tags"></div></div>
-    <p class="say" id="say" aria-live="polite"></p>
+    <p class="hl" id="say" aria-live="polite"></p>
     <div class="hand" id="hand"></div>
   </section>
 </main>
 <div id="fx" aria-hidden="true"></div>
-<section class="end" id="end" hidden></section>
+<script>globalThis.PBV="%V%"</script>
 <script type="module" src="app.js?%V%"></script>
 </body>
 </html>

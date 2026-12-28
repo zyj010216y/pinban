@@ -1,0 +1,15 @@
+parent	o=-	why=生你养你的人
+subheading	zh=小标题
+euphemism	ez=“去世”是“死了”的委婉说法。
+incense	why=点着了慢慢烧，满屋都是香味
+conductor	why=带着大伙走的人，也指领着电走的东西
+howler	o=o
+hilly	zh=多丘陵的
+headquarter	zh=设立总部
+homestay	zh=家庭寄宿
+indicator	zh=指标、转向灯
+# 上面最后两条：词库给这两个词配的例句用的是「寄宿期间」「打转向灯」，原来的中文对不上
+# 下面几处字块意思印得不对，拆法不用动，请在 sense.tsv 里分开：step 继 stepparent；bound 绑 homebound（第 06 份 earthbound 也是）；bill 鸟嘴 hornbill；back 背 horseback humpback hunchback；ite 动 ignite ignition
+# plant 原来只有第 18 份写了「脚掌」，houseplant implant replant 全跟着印成脚掌，fix/09.t.tsv 已改成「种、植物」；只有 supplant 真是「脚掌」，请单独定
+# arch 被第 15、20 份的「弓、拱」盖过了 roots.txt 的「首、治」，monarch anarchy hierarchy architect 几家全印错，fix/09.t.tsv 已改回；archer archery archway 在 sense.tsv 里，不受影响
+# cens 平时的意思改成「烧」（只有 incense 用到，来自 incendere）；censor censure census 在 sense.tsv 里，不受影响
