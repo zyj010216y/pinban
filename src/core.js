@@ -24,7 +24,7 @@ export function makeBook(raw) {
   // 每个词的细节放在哪一期那份里：在期里的跟着期走，其余跟着词根走
   const wAt = new Map(), rAt = new Map(); issues.forEach(x => { x.words.forEach(i => wAt.set(i, x.n)); x.roots.forEach(r => rAt.has(r) || rAt.set(r, x.n)); }); const homeOf = i => { if (wAt.has(i)) return wAt.get(i); for (const o of words[i].keys) for (const t of o.ids) if (rAt.has(t)) return rAt.get(t); return issues.length ? i % issues.length : 0; };
   const FM = new Map(); for (const [name, zh, lang, word, ids] of raw.f || []) for (const i of ids) FM.set(i, { name, zh, from: lang + (word ? ` ${word}` : ''), forms: ids.map(j => [tiles[j].f, j]) }); const famOf = t => FM.get(t) || null, noteOf = t => (raw.o || {})[t] || '';
-  return { homeOf, famOf, noteOf, issueOf: i => wAt.get(i), tiles, words, id, dict, byRoot, byTile, line, issues, wide, bases, get: s => id[s.includes(':') ? s.slice(2) : s], find: w => (at.has(w) ? words[at.get(w)] : null) };
+  return { key, homeOf, famOf, noteOf, issueOf: i => wAt.get(i), tiles, words, id, dict, byRoot, byTile, line, issues, wide, bases, get: s => id[s.includes(':') ? s.slice(2) : s], find: w => (at.has(w) ? words[at.get(w)] : null) };
 }
 /** 整张版面上亮着的词；seen 告诉它哪些印过了，同样几块字的两个词先亮没印过的 */
 export function lit(book, b, ord = -1, seen = null) { const out = []; LINES.forEach((L, j) => { for (const x of book.line(b[L[0]], b[L[1]], b[L[2]], b[L[3]], ord)) { const cells = L.slice(x.s, x.s + x.n), S = x.o.same, o = S ? S.find(y => y.i === ord) || (seen && S.find(y => !seen(y.i))) || x.o : x.o; out.push({ cells, m: cells.reduce((s, c) => s | 1 << c, 0), n: x.n, o, i: o.i, down: j % 2 === 1 }); } }); return out; }
