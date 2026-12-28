@@ -1,7 +1,7 @@
 // 声音：铅字落盘、开印、小铃铛，还有念单词。第一次碰屏幕以后才出声（浏览器的规矩）。
 let ctx = null, on = true, tail = 0; const raw = new Map(), dec = new Map();
 /** 活字报那边有例句录音，同一个网址下可以直接拿 */
-export const EX = '/huozi/media/ex/', US = '/huozi/media/us/';
+export const EX = '/huozi/m/ex/', US = '/huozi/m/us/';
 /** 每个词的录音在哪边：自己的 a/ 还是活字报的；没告诉就先找自己的 */
 let at = null; export const where = f => { at = f; }; const urls = w => { const k = w.toLowerCase(), a = `a/${k}.mp3`, b = `${US}${k}.mp3`; return at ? [at(w) ? a : b] : [a, b]; }; const voice = async w => { for (const u of urls(w)) { const b = await sound(u); if (b) return b; } return null; };
 const C = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)());
