@@ -50,7 +50,7 @@ make(J + 'ExtraBold.otf', 'PB Head', 'PBHead', set('拼版号外停印'), False)
 for i, cs in enumerate(slicef): make('zhuque-fangsong/ZhuqueFangsong-Regular.ttf', 'PB Fang', f'PBFang-{i}', set(cs), False); face('PB Fang', f'PBFang-{i}', 400, rng(cs))
 AB = set(map(chr, range(0x20, 0x7F))) | set('×·–—’‘“”')
 # 音标用仿宋里自带的那套，长音符它没有，拿冒号顶上
-IPA = set(map(chr, range(0x61, 0x7B))) | set("əɪʊʌɑɒɔæɛɜɝɚɹɾŋθðʃʒɡˈˌː'/(),.- "); ACC = set('éèêëàâäçñöüïîôåáíóúø£€°')
+IPA = set(map(chr, range(0x61, 0x7B))) | set("əɪʊʌɑɒɔæɛɜɝɚɹɾŋθðʃʒɡˈˌː'/(),.- "); ACC = set('éèêëàâäçñöüïîôåáíóúø£€°½¼²³')
 for st, w in (('Regular', 400), ('Bold', 700)): make(f'old-standard-tt/OldStandard-{st}.ttf', 'PB Roman', f'PBRoman-{st}', AB | ACC, True); face('PB Roman', f'PBRoman-{st}', w)
 make('zhuque-fangsong/ZhuqueFangsong-Regular.ttf', 'PB IPA', 'PBIPA', IPA, True, {0x2D0: 0x3A}); face('PB IPA', 'PBIPA', 400)
 open(R + '/src/fonts.css', 'w', encoding='utf-8').write('\n'.join(css) + '\n')

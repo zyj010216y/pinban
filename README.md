@@ -32,6 +32,8 @@
 ## 怎么让人记住
 
 - **先看后拼**　开印前先看六个生词，接着在版面上按中文把它们拼出来。看过马上自己想一遍，比再看一遍记得牢。
+- **一局里考两回**　新词交过一回，隔十来步变成返单再要一次。想不起来就点「看答案」，看它怎么拼，七步以后再要。先自己想过，再看答案，比干看记得牢。
+- **每个词一幅会动的画**　黑的是词根，红的是前缀，末尾一小笔黑的是后缀。动作就是词义：东西折回来是 re-，出了框是 ex-，打叉是 un-。看得见摸得着的词，最后换成它自己的样子。画只演意思，不做装饰：教学动画比静图多帮一点（[26 项研究合起来看](https://doi.org/10.1016/j.learninstruc.2007.09.013)，d = 0.37），跟内容无关的花样反而碍事（[58 项合起来看](https://doi.org/10.1007/s10648-020-09522-4)）。专门拿动画教单词的研究还不多，它帮忙，不能替代自己想一遍。
 - **到日子再考**　印过的词按 [FSRS-6](https://github.com/open-spaced-repetition/fsrs4anki) 排复习日，到日子就变成订单。拼出来了隔得更久，没拼出来明天再来。
 - **一家一家学**　认得 spect 是「看」，inspect、respect、prospect 就一起认得了。
 - **难度跟着人走**　头一回测一分钟估词汇量，后面交上了难的就往上调，常用的都没想起来就往下调。
@@ -50,6 +52,8 @@ node tools/build.mjs --serve
 |---|---|
 | `python3 lex/build.py` | 把 `lex/out`、`lex/fix` 里写好的词合成词表 |
 | `node tools/issues.mjs` | 编期 |
+| `node tools/art.mjs icons.json` | 从 game-icons 的图标集里抽出用到的图形 |
+| `node tools/cut.mjs` | 给每个词配画：哪块字用什么图、怎么动，写在 `lex/cut/` |
 | `node tools/detail.mjs` | 每个词的细节，按期分片 |
 | `python tools/say.py` | 补音标，查出合成引擎会念错的词 |
 | `python tools/tts.py 3`、`python tools/tts_ex.py 3` | 给没有录音的词和例句配音 |
@@ -57,6 +61,7 @@ node tools/build.mjs --serve
 | `python tools/fonts.py` | 按用到的字切字体 |
 | `node test/rules.mjs` | 规则测试 |
 | `node tools/par.mjs 16 5000 '{}' 随手 想剩6` | 让几种打法各打 16 局，比分数和局长 |
+| `node tools/rhythm.mjs 14 '{"skip":2}'` | 量一局里每个新词被考几回、答对几回 |
 
 模拟只能说明选择有没有用，说明不了好不好玩。
 
@@ -67,9 +72,12 @@ node tools/build.mjs --serve
 | 用在哪 | 出处 | 许可 |
 |---|---|---|
 | 一部分词条、释义、例句和录音 | [Word Atlas](https://github.com/designfuchen/word-atlas) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；释义有改写，录音是合成的 |
+| 会动的画里的图形，1,710 个 | [game-icons.net](https://game-icons.net)，28 位作者，[逐个名单](site/i/BY.txt)；另有 5 个自己画的 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)，少数 CC0；坐标取了整，配上了动作 |
 | 选词、词频、考试分级 | [ECDICT](https://github.com/skywind3000/ECDICT) | MIT |
 | 其余单词和例句的读音 | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 本机合成 | Apache-2.0 |
 | 其余单词的音标 | [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict)，转成国际音标 | [BSD 式许可](site/d/CMUDICT-LICENSE.txt) |
 | 字体 | 寒蝉锦书明朝、朱雀仿宋、Old Standard TT，切了子集并改名 | SIL OFL 1.1，原文在 `site/f/` |
+
+Icons made by Delapouite, Lorc, Skoll, Caro Asercion, Sbed, Cathelineau, DarkZaitzev, Lord Berandas, Lucas, Faithtoken, Quoting, Aussiesim, Carl Olsen, Rihlsul, Guard13007, Viscious Speed, PriorBlue, Sparker, HeavenlyDog, Willdabeast, Zeromancer, Felbrigg, John Colburn, Andy Meneely, GeneralAce135, SeregaCthtuf, Zajkonur and others.
 
 拆法、讲法和 Word Atlas 以外的例句是 AI 写的，另换一批 AI 核对过，没有逐条请人校对。发现错的，[提一条](https://github.com/zyj010216y/pinban/issues)就改。

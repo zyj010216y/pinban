@@ -1,5 +1,5 @@
 // 拿真词跑：不同打法差多少，每一步有没有得选。node tools/sim.mjs
-import fs from 'node:fs'; import { makeBook, lit, groups, worth, sweep, uniq, OF, LINES, BASE } from '../src/core.js'; import { makeDealer } from '../src/deal.js';
+import fs from 'node:fs'; import { makeBook, lit, groups, worth, sweep, uniq, OF, LINES, BASE } from '../src/core.js'; import { makeDealer, DEAL } from '../src/deal.js';
 export const book = makeBook(JSON.parse(fs.readFileSync(new URL('../site/d/book.json', import.meta.url), 'utf8')));
 export const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 /** 人认得哪些词：按词频定概率，v 是词汇量 */
@@ -14,7 +14,7 @@ export function play({ seed, know, place, pull, cap = 300, deal = {}, onStep, se
   const r = rng(seed), D = makeDealer(book, r, set || setOf(seed), deal), got0 = D.got.size, b = new Array(16).fill(0); const hand = D.start(b); const S = { score: 0, step: 0, words: 0, pulls: 0, firstLit: 0, byN: [0, 0, 0, 0, 0], byK: [0, 0, 0, 0, 0, 0, 0, 0], lits: 0, orders: 0, made: 0 }; let had = 0;
   while (S.step < cap) { S.step++; ORD = D.order ? D.order.i : -1; const [h, c] = place(b, hand, D, know, r); b[c] = hand[h]; hand.splice(h, 1); let L = lit(book, b, D.order ? D.order.i : -1); if (L.length && !S.firstLit) S.firstLit = S.step; if (L.length > had) S.lits++; onStep?.({ b, hand, L, step: S.step, D }); const free = b.filter(x => !x).length; const G = groups(L).sort((x, y) => worth(y.L) - worth(x.L)); let left = free;
     G.forEach((g, gi) => { const k = uniq(g.L).length; if (!(pull({ g, k, w: worth(g.L), free: left, D, b, G, gi }) || !left)) return; S.score += worth(g.L, D.order ? D.order.i : -1); S.pulls++; S.words += k; S.byK[Math.min(7, k)]++; for (const x of g.L) { S.byN[x.n]++; for (const c of x.cells) if (b[c]) { b[c] = 0; left++; } } const own = D.order && g.L.some(x => x.i === D.order.i), sw = own && deal.sweep !== 0 ? sweep(b, g.m, L) : []; if (D.printed(g.L)) S.orders++; for (const c of sw) { b[c] = 0; left++; S.swept = (S.swept || 0) + 1; } });
-    had = lit(book, b).length; if (!b.some(x => !x)) break; hand.push(D.draw(b, hand)); D.tick(b, hand); if (D.order && D.order.left === 14) S.made++; }
+    had = lit(book, b).length; if (!b.some(x => !x)) break; hand.push(D.draw(b, hand)); D.tick(b, hand); if (D.order && D.order.left === DEAL.order) S.made++; }
   S.fresh = D.set.words.length - D.left(); S.of = D.set.words.length; S.got = D.got; S.all = D.got.size - got0; return S;
 }
 /** 会提前想的人：手里三块一起盘算，找最好的一套摆法，再走其中第一步 */

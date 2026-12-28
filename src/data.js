@@ -1,6 +1,6 @@
 // 取数据：词表一次取全；讲法、例句这些细节按期取，用到再拿。
 import { makeBook } from './core.js';
-const V = globalThis.PBV || '', j = u => fetch(u + (V ? '?' + V : '')).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+const V = globalThis.PBV || '', get = u => fetch(u + (V ? '?' + V : '')).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r; }); export const j = u => get(u).then(r => r.json()), txt = u => get(u).then(r => r.text());
 export let book = null; let why = {}; const chunk = new Map();
 export async function loadBook() { book = makeBook(await j('d/book.json')); return book; }
 let whyP = null; export const loadWhy = () => (whyP ||= j('d/why.json').then(x => { why = x; }).catch(() => { whyP = null; }));
