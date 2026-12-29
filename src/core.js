@@ -21,8 +21,9 @@ export function makeBook(raw) {
   // 每个词根能拼多少常用词；大的排前面
   const wd = new Map(); for (const [r, L] of byRoot) { const s = new Set(); for (const o of L) if (!words[o.i].x && words[o.i].r <= 16000) s.add(o.i); wd.set(r, s.size); } const wide = r => wd.get(r) || 0, bases = [...wd.keys()].filter(r => tiles[r].k === 'r' && wide(r) >= 12).sort((a, b) => wide(b) - wide(a));
   const issues = (raw.i || []).map(([lv, name, roots, ws], n) => ({ n, lv, name, roots, words: ws }));
-  // 每个词的细节放在哪一期那份里：在期里的跟着期走，其余跟着词根走
-  const wAt = new Map(), rAt = new Map(); issues.forEach(x => { x.words.forEach(i => wAt.set(i, x.n)); x.roots.forEach(r => rAt.has(r) || rAt.set(r, x.n)); }); const homeOf = i => { if (wAt.has(i)) return wAt.get(i); for (const o of words[i].keys) for (const t of o.ids) if (rAt.has(t)) return rAt.get(t); return issues.length ? i % issues.length : 0; };
+  // 每个词的细节放在哪一份里：在期里的跟着期走；没排期的按词根挨着放，满一百二十个另起一份，编号接在各期后面
+  const wAt = new Map(), rAt = new Map(); issues.forEach(x => { x.words.forEach(i => wAt.set(i, x.n)); x.roots.forEach(r => rAt.has(r) || rAt.set(r, rAt.size)); });
+  const far = new Map(), rest = new Map(); if (issues.length) { for (const w of words) if (!wAt.has(w.i)) { const o = w.keys[0]; push(rest, o.ids.find(t => rAt.has(t)) ?? o.root, w.i); } let k = issues.length, c = 0; for (const [, L] of [...rest].sort((a, b) => (rAt.get(a[0]) ?? 1e6 + a[0]) - (rAt.get(b[0]) ?? 1e6 + b[0]))) { if (c && c + L.length > 120) { k++; c = 0; } c += L.length; for (const i of L) far.set(i, k); } } const homeOf = i => wAt.get(i) ?? far.get(i) ?? 0;
   const FM = new Map(); for (const [name, zh, lang, word, ids] of raw.f || []) for (const i of ids) FM.set(i, { name, zh, from: lang + (word ? ` ${word}` : ''), forms: ids.map(j => [tiles[j].f, j]) }); const famOf = t => FM.get(t) || null, noteOf = t => (raw.o || {})[t] || '';
   return { key, homeOf, famOf, noteOf, issueOf: i => wAt.get(i), tiles, words, id, dict, byRoot, byTile, line, issues, wide, bases, get: s => id[s.includes(':') ? s.slice(2) : s], find: w => (at.has(w) ? words[at.get(w)] : null) };
 }

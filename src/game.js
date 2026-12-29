@@ -1,7 +1,7 @@
 // 印床：四乘四的版面、手里三块字、订单、开印
 import { lit as litOf, groups, worth, sweep, uniq, met } from './core.js'; import { makeDealer } from './deal.js'; import * as snd from './snd.js'; import * as st from './store.js';
-import { book, whyOf, sense, details, homeOf, detail, titleOf } from './data.js'; import { $, mk, wait, calm, play, POS, go, mark, faceOf } from './ui.js'; import { openWord, openTile } from './card.js'; import * as film from './film.js';
-let T, board, handEl, bed, fx; let U = 80, GAP = 6, G = null, D = null, uid = 0, onEnd = () => {};
+import { book, whyOf, sense, details, homeOf, detail, titleOf, sched } from './data.js'; import { $, mk, wait, calm, play, POS, go, mark, faceOf } from './ui.js'; import { openWord, openTile } from './card.js'; import * as film from './film.js';
+let T, board, handEl, bed, fx; let U = 80, GAP = 6, G = null, D = null, uid = 0, onEnd = () => {}, onTaught = () => {};
 export const game = { get G() { return G; }, get D() { return D; } };
 
 /* ── 尺寸和量字 ── */
@@ -60,7 +60,7 @@ function plate(id, i, only, still) { const cv = $(id), k = i < 0 ? '' : i + (onl
 const plates = () => { for (const id in pics) { const k = pics[id]; if (k) { pics[id] = ''; plate(id, parseInt(k, 10), k.endsWith('?'), true); } } };
 /** 新单一来就给画，照着画想词根；旧单先只给中文，过几步想不起来再给。剩五步还没交，词根那块亮出来 */
 const half = o => !G.tut && o.left <= 5, shows = o => !!o && (G.tut > 0 || !o.old || o.left <= 9);
-function order() { const o = D.order, box = $('order'), e = $('ot'), p = shows(o); box.className = 'order' + (p ? ' wp' : ''); plate('op', p ? o.i : -1, true); if (!o) { e.innerHTML = '<div class="h"><b>订单</b></div><div class="q" style="opacity:.4">还没来</div>'; return; } const w = book.words[o.i], k = w.keys[0], show = half(o) ? Math.max(0, k.ks.indexOf('r')) : -1; if (show >= 0) o.hint = 1;
+function order() { const o = D.order, box = $('order'), e = $('ot'), p = shows(o); box.querySelectorAll('.stamp').forEach(s => s.remove()); box.className = 'order' + (p ? ' wp' : ''); plate('op', p ? o.i : -1, true); if (!o) { e.innerHTML = '<div class="h"><b>订单</b></div><div class="q" style="opacity:.4">还没来</div>'; return; } const w = book.words[o.i], k = w.keys[0], show = half(o) ? Math.max(0, k.ks.indexOf('r')) : -1; if (show >= 0) o.hint = 1;
   e.innerHTML = `<div class="h"><b>${G.tut ? '订单' : ['新单', '旧单', '返单'][o.old || 0]}</b>${G.tut ? '<span>三倍，清废字</span>' : '<button type="button" id="peek">看答案</button>'}<i>${G.tut ? '' : `还有 ${o.left} 步`}</i></div><div class="q"><span>${w.zh}</span>${POS[w.p] ? `<em>${POS[w.p]}</em>` : ''}<i>${k.ids.map((t, j) => (j === show ? `<u class="on">${T[t].f}</u>` : '<u></u>')).join('')}</i></div>`; const q = e.querySelector('.q'), z = parseFloat(getComputedStyle(q).fontSize), fits = () => q.scrollWidth <= q.clientWidth + 1, fitQ = () => [1, .86, .72, .62].some(r => { q.style.cssText = r < 1 ? `font-size:${z * r}px;gap:6px` : ''; return fits(); }); // 放不下：先缩字，再去掉词性，再收掉画，保住字
   if (!fitQ()) { q.querySelector('em')?.remove(); if (!fitQ() && p) { box.className = 'order'; plate('op', -1); fitQ(); } const u = q.querySelector('u.on'); if (u && !fits()) u.style.fontSize = Math.max(11, 18 * (1 - (q.scrollWidth - q.clientWidth) / u.offsetWidth)) + 'px'; } }
 const pair = w => `<b>${w[0]}</b><strong>${w[1]}</strong>`; let lineW = null;
@@ -74,11 +74,13 @@ const say = (h, ms = 0) => { clearTimeout(say.t); $('say').innerHTML = h; if (ms
 function log(g, pts, fresh) { const ol = $('log'); g.forEach((w, i) => { const li = mk(null, fresh ? 'n' : '', `<b>${w[0]}</b><span>${w[1]}</span>${w[3] ? '<u>新</u>' : ''}<i>${i ? '' : pts}</i>`, 'li'); li.dataset.w = w[0]; ol.prepend(li); }); while (ol.children.length > 30) ol.lastChild.remove(); }
 
 /* ── 一步 ── */
-const VER = () => book.words.length + '.' + T.length;
-const save = () => { st.S.game = G.over || G.tut ? null : { v: VER(), n: G.n, news: G.news, due: G.due, b: ids(), h: G.hand.map(t => (t ? t.id : 0)), s: G.score, k: G.step, l: G.log, t: G.top, o: G.orders, d: D.save() }; st.save(); };
+const VER = () => st.ED + '.' + book.words.length + '.' + T.length;
+/** 记快慢：两步之间隔多久，放下手机走开的最多算一分钟；手上这张单是哪一步、什么时候来的 */
+const beat = () => { const n = performance.now(); G.ms += Math.min(6e4, n - G.last); G.last = n; }, came = () => { if (D.order !== G.cur) { G.cur = D.order; G.at = [G.step, G.ms]; } }, spent = o => [o.old || 0, G.step - G.at[0], Math.round((G.ms - G.at[1]) / 100) / 10];
+const save = () => { came(); st.S.game = G.over || G.tut ? null : { v: VER(), n: G.n, news: G.news, due: G.due, ms: Math.round(G.ms), at: G.at, b: ids(), h: G.hand.map(t => (t ? t.id : 0)), s: G.score, k: G.step, l: G.log, t: G.top, o: G.orders, d: D.save() }; st.save(); };
 const next = () => (G.queue.length ? G.queue.shift() : D.draw(ids(), hids()));
 let busy = 0; export function put(h, c, from) {
-  const t = G.hand[h]; if (!t || G.b[c] || G.over) return false; const was = new Set(lit(ids()).map(runKey)); G.hand[h] = null; G.pick = -1; G.b[c] = t; G.step++; const L = lit(ids()), news = L.filter(x => !was.has(runKey(x))); if (!free() && !L.length) G.over = true;
+  const t = G.hand[h]; if (!t || G.b[c] || G.over) return false; const was = new Set(lit(ids()).map(runKey)); G.hand[h] = null; G.pick = -1; G.b[c] = t; beat(); G.step++; const L = lit(ids()), news = L.filter(x => !was.has(runKey(x))); if (!free() && !L.length) G.over = true;
   let gone = null; if (!G.over) { G.hand[h] = tile(next()); if (!G.tut) gone = D.tick(ids(), hids()); } if (gone) missed(gone); save(); stopHint(); const R = board.getBoundingClientRect(), v = view(t); v.c = c; const w0 = X(c) + U / 2, h0 = Y(c), f = from ? [from.x - R.left, from.y - R.top] : [X(c), Y(c)], ms = from && from.near ? 90 : 170;
   // 先落下，落稳了再亮
   for (const [e, dx, dy] of [[v.face, 0, 0], [v.tx, U / 2, U * CY], [v.gl, U / 2, U * GY]]) { e.style.transition = 'none'; e.style.transform = `translate(${f[0] + dx}px,${f[1] + dy}px)`; } const o = T[t.id]; v.face.style.width = v.face.style.height = U + 'px'; v.b.textContent = o.f; v.b.style.fontSize = fit(o.f, isR(t.id)) + 'px'; v.face.offsetWidth; for (const e of [v.face, v.tx, v.gl]) e.style.transition = `transform ${ms}ms cubic-bezier(.3,.7,.3,1)`; v.face.style.transform = `translate(${X(c)}px,${h0}px)`; v.tx.style.transform = `translate(${w0}px,${h0 + U * CY}px)`; v.gl.style.transform = `translate(${w0}px,${h0 + U * GY}px)`; $('slots').children[c].classList.remove('free'); drawHand(h); bed.classList.remove('picked'); prime(); busy++;
@@ -92,9 +94,9 @@ function prime() { const b = ids(), h = hids(), w = new Set(); for (const t of h
 /** 刚认的词、返单不拿来估词量：答不上不说明词量小 */
 const cold = o => o.old !== 2 && !G.news.includes(o.i);
 /** 订单过期没交，或者先看了答案：这个词没想起来，过几步变成返单再来，明天也再来 */
-function missed(o) { const w = book.words[o.i].w; st.mark(w, 1, false); if (cold(o)) st.adapt(book.words[o.i].r, false); G.orders.push([w, book.words[o.i].zh, 0]); }
+function missed(o) { const w = book.words[o.i].w; st.mark(w, 1, false); if (cold(o)) st.adapt(book.words[o.i].r, false); G.orders.push([w, book.words[o.i].zh, 0, ...spent(o)]); }
 /** 想不起来，看答案，换下一张 */
-function peek() { if (G.over || G.tut || !D.order) return; const o = D.pass(ids(), hids()); if (!o) return; st.S.peek = 1; missed(o); save(); prime(); expire(o, true); say(''); }
+function peek() { if (G.over || G.tut || !D.order) return; beat(); const o = D.pass(ids(), hids()); if (!o) return; st.S.peek = 1; missed(o); save(); prime(); expire(o, true); say(''); }
 async function expire(o, asked) { const w = book.words[o.i], e = $('ot'), cur = D.order; $('order').className = 'order wp'; plate('op', o.i, false); e.innerHTML = `<div class="h"><b>${asked ? '答案' : '过期了'}</b><span>${asked ? '过几步它还会再来' : '答案是'}</span></div><div class="ans"><b>${faceOf(book, w.keys[0])}</b><span>${w.zh}</span></div>`; const a = e.lastChild, b = a.firstChild; if (a.scrollWidth > a.clientWidth) { a.classList.add('stk'); const r = a.clientWidth / b.offsetWidth; if (r < 1) b.style.fontSize = parseFloat(getComputedStyle(b).fontSize) * r + 'px'; } snd.say(w.w, .3); await wait(3000); if (D.order === cur && !G.over) order(); }
 
 /* ── 开印 ── */
@@ -111,11 +113,11 @@ let deck = null; function proofs(Q, ws, mx, my, R, pts) {
   me.timer = setTimeout(me.leave, (calm.matches ? 900 : at(n - 1) + 80 + ms) + (loud ? 620 : 170)); deck = me; return y0;
 }
 const shoo = () => { if (deck && performance.now() - deck.t > 350) deck.leave(); };
-/** 印出来一个词，记几分：交订单是想起来了；熟词先放一放，生词明天就再问 */
-function grade(w, own, hint) { if (own) return hint ? 2 : 3; if (st.firm(w.w)) return 3; return w.r < st.S.vocab * .5 ? 4 : 2; }
+/** 印出来一个词，记几分：交订单是想起来了；熟词先放一放，生词明天就再问；没排期的、自己说会的只记印过 */
+function grade(w, own, hint) { if (!sched(w.i) || st.knows(w.w)) return 0; if (own) return hint ? 2 : 3; return st.asked(w.w) ? 3 : 0; }
 export function ink(m0) {
-  if (G.over) return; if (busy) { setTimeout(() => ink(m0), 50); return; } const GG = groups(lit(ids())), g = GG.find(x => x.m === m0) || GG.find(x => (x.m & m0) === m0); if (!g) return; const m = g.m, ord = D.order; stopHint(); const hit = meet(g.L), own = hit >= 0, pts = worth(g.L, hit), cells = [...Array(16).keys()].filter(c => m >> c & 1), Q = uniq(g.L); const swept = own ? sweep(ids(), m, lit(ids())) : [], dead = cells.map(c => views.get(G.b[c].u)), gone = swept.map(c => [views.get(G.b[c].u), c]); for (const c of [...cells, ...swept]) { views.delete(G.b[c].u); G.b[c] = null; }
-  const ws = Q.map(x => { const w = book.words[x.i], fresh = G.tut ? false : st.mark(w.w, grade(w, own && x.i === hit, ord?.hint), true); return [w.w, w.zh, x.n, fresh ? 1 : 0]; }); if (own && !G.tut && !ord.hint && cold(ord)) st.adapt(book.words[ord.i].r, true); if (own && !G.tut) G.orders.push([book.words[ord.i].w, book.words[ord.i].zh, ord.hint ? 2 : 1]);
+  if (G.over) return; if (busy) { setTimeout(() => ink(m0), 50); return; } const GG = groups(lit(ids())), g = GG.find(x => x.m === m0) || GG.find(x => (x.m & m0) === m0); if (!g) return; beat(); const m = g.m, ord = D.order; stopHint(); const hit = meet(g.L), own = hit >= 0, pts = worth(g.L, hit), cells = [...Array(16).keys()].filter(c => m >> c & 1), Q = uniq(g.L); const swept = own ? sweep(ids(), m, lit(ids())) : [], dead = cells.map(c => views.get(G.b[c].u)), gone = swept.map(c => [views.get(G.b[c].u), c]); for (const c of [...cells, ...swept]) { views.delete(G.b[c].u); G.b[c] = null; }
+  const ws = Q.map(x => { const w = book.words[x.i], fresh = G.tut ? false : st.mark(w.w, grade(w, own && x.i === hit, ord?.hint), true); return [w.w, w.zh, x.n, fresh ? 1 : 0]; }); if (own && !G.tut && !ord.hint && cold(ord)) st.adapt(book.words[ord.i].r, true); if (own && !G.tut) G.orders.push([book.words[ord.i].w, book.words[ord.i].zh, ord.hint ? 2 : 1, ...spent(ord)]);
   G.score += pts; G.log.push([pts, ...ws]); if (!G.top || pts > G.top[0]) G.top = [pts, ...ws]; D.printed(Q); if (own) D.newOrder(ids(), hids()); save(); const R = board.getBoundingClientRect();
   const runs = Q.map(x => { const a = x.cells[0], b = x.cells[x.n - 1]; return [R.left + (X(a) + X(b) + U) / 2, R.top + (Y(a) + Y(b) + U) / 2]; }), mx = runs.reduce((s, r) => s + r[0], 0) / runs.length, my0 = runs.reduce((s, r) => s + r[1], 0) / runs.length;
   // 压下去：红的变黑，字块一起沉掉
@@ -130,10 +132,12 @@ export function ink(m0) {
 
 /* ── 头一回：在真版面上带四步，每步都有回报 ── */
 const ID = s => book.get(s); let ghost = null; function coach() {
-  if (!G.tut) return false; const b = ids(), at = c => b[c] && T[b[c]].f, hold = s => G.hand.findIndex(t => t && t.id === ID(s)); let m = null; const GR = groups(lit(b)), full = GR.find(g => uniq(g.L).length > 1);
+  if (!G.tut) return false; if (G.tut === 9) return true; const b = ids(), at = c => b[c] && T[b[c]].f, hold = s => G.hand.findIndex(t => t && t.id === ID(s)); let m = null; const GR = groups(lit(b)), full = GR.find(g => uniq(g.L).length > 1);
   if (at(4) === 're' && !b[5] && hold('port') >= 0) m = ['把 <b>port</b> 拖到 <b>re</b> 后面', hold('port'), 5]; else if (at(5) === 'port' && !b[6] && hold('er') >= 0 && at(4) === 're') m = ['亮了，10 分。先别印，把 <b>er</b> 接上去', hold('er'), 6]; else if (at(6) === 'er' && !b[1] && hold('ex') >= 0 && at(5) === 'port') m = ['40 分了。再把 <b>ex</b> 放到 <b>port</b> 上面', hold('ex'), 1]; else if (full && G.tut < 5) { G.tut = 4; m = ['两个词连着，分数<strong>乘二</strong>。点红的，印掉']; } else if (G.tut === 4 && !GR.length && hold('act') >= 0 && hold('ion') >= 0) { G.tut = 5; D.order = { i: book.find('action').i, left: 14 }; order(); m = ['上面来订单了，只给中文。手里正好有这两块']; } else if (G.tut === 5 && GR.length) { G.tut = 6; m = ['订单的词算<strong>三倍</strong>。印掉它']; } else if (G.tut === 5 && b.some(Boolean)) m = ['接着拼：<b>act</b> 在前，<b>ion</b> 在后'];
-  unghost(); if (!m) { G.tut = 0; st.S.seen = 1; for (const l of G.log) for (const w of l.slice(1)) w[3] = st.mark(w[0], 4, true) ? 1 : 0; if (!D.order) D.newOrder(ids(), hids()); order(); best(); save(); say('剩下的你来。塞满又没词可印，就停版', 5200); startHint(); return true; } say(m[0]); if (m.length > 2) shadow(m[1], m[2]); return true;
+  unghost(); if (!m) return taught(); say(m[0]); if (m.length > 2) shadow(m[1], m[2]); return true;
 }
+/** 教完了：带着拼出来的几个词记成印过，去看这一期的生词。订单要的词，得先让人看过 */
+function taught() { const g = G; g.tut = 9; st.S.seen = 1; for (const l of g.log) for (const w of l.slice(1)) st.mark(w[0], 0, true); st.save(); say('规矩就这些。先看几个生词，再正式开印', 6000); setTimeout(() => { if (G !== g) return; reset(); G = null; if (document.body.dataset.p === 'play') onTaught(g.n); }, calm.matches ? 1200 : 2200); return true; }
 function shadow(h, c) { const e = chip(G.hand[h].id, 'ghost coach'); ghost = e; fx.append(e); const a = handEl.children[h].getBoundingClientRect(), R = board.getBoundingClientRect(), y = `translate(${R.left + X(c)}px,${R.top + Y(c)}px)`; $('slots').children[c].classList.add('hint'); e.animate?.([{ transform: `translate(${a.left}px,${a.top}px)`, opacity: 0 }, { transform: `translate(${a.left}px,${a.top - 6}px)`, opacity: .8, offset: .18 }, { transform: y, opacity: .8, offset: .68 }, { transform: y, opacity: 0 }], { duration: 1900, iterations: Infinity, easing: 'cubic-bezier(.45,0,.3,1)' }); }
 const unghost = () => { ghost?.remove(); ghost = null; document.querySelectorAll('.slot.hint').forEach(e => e.classList.remove('hint')); };
 /* 愣住十二秒，指一处能成词的 */
@@ -157,20 +161,20 @@ function hands() {
 
 /* ── 开局、续局、收场 ── */
 function reset() { for (const v of views.values()) drop(v); views.clear(); for (const M of [joins, labels, tags]) { for (const e of M.values()) e.remove(); M.clear(); } deck && (deck.gone = 1, clearTimeout(deck.timer), deck = null); fx.textContent = ''; ghost = null; stopHint(); $('log').textContent = ''; line(null); plate('op', -1); say(''); }
-const blank = n => ({ n, news: [], due: [], b: new Array(16).fill(null), hand: [null, null, null], score: 0, step: 0, log: [], orders: [], top: null, pick: -1, over: false, tut: 0, queue: [] });
-const setOf = () => { const x = book.issues[G.n], got = new Set(); for (const w of book.words) if (st.has(w.w)) got.add(w.i); return { roots: x.roots, words: x.words, got, due: G.due, news: G.news }; };
+const blank = n => ({ n, news: [], due: [], b: new Array(16).fill(null), hand: [null, null, null], score: 0, step: 0, log: [], orders: [], top: null, pick: -1, over: false, tut: 0, queue: [], ms: 0, last: performance.now(), cur: null, at: [0, 0] });
+const setOf = () => { const x = book.issues[G.n], got = new Set(), skip = new Set(); for (const w of book.words) { if (st.has(w.w)) got.add(w.i); if (st.knows(w.w)) skip.add(w.i); } return { roots: x.roots, words: x.words, got, skip, due: G.due, news: G.news }; };
 const deal = (from = null) => makeDealer(book, Math.random, setOf(), { vocab: st.S.vocab }, from);
 function paint() { size(); score(G.score, false); best(); order(); draw(); drawHand(-2); prime(); }
 /** 开一版：第 n 期，news 是刚看过的新词，due 是到日子的旧词 */
-export function begin(n, news = [], due = []) { reset(); G = blank(n); G.news = news; G.due = due; D = deal(); D.start(ids()); const r = D.active[Math.floor(Math.random() * D.active.length)]; G.b[[5, 6, 9, 10][Math.floor(Math.random() * 4)]] = tile(r); for (let i = 0; i < 3; i++) G.hand[i] = tile(D.draw(ids(), hids())); D.newOrder(ids(), hids()); G.fresh = 1; paint(); save(); details(n).catch(() => {}); film.pack(n); }
+export function begin(n, news = [], due = []) { reset(); G = blank(n); G.news = news; G.due = due; D = deal(); D.start(ids()); const r = D.active[Math.floor(Math.random() * D.active.length)]; G.b[[5, 6, 9, 10][Math.floor(Math.random() * 4)]] = tile(r); for (let i = 0; i < 3; i++) G.hand[i] = tile(D.draw(ids(), hids())); D.newOrder(ids(), hids()); G.fresh = 1; paint(); save(); details(n).catch(() => {}); film.pack(n); if (!st.S.plays) say('塞满又没词可印，就停版', 5200); }
 export function teach(n) { reset(); G = blank(n); G.tut = 1; const a = [ID('port'), ID('act')]; D = deal({ step: 0, order: null, active: a, used: a.map(x => [x, 0]), past: a, done: [] }); G.b[4] = tile(ID('re')); G.hand = ['port', 'act', 'ion'].map(s => tile(ID(s))); G.queue = ['er', 'ex', 're'].map(ID); G.fresh = 1; paint(); setTimeout(() => G.tut === 1 && coach(), 420); }
 export const canResume = () => { const g = st.S.game; return g && g.v === VER() && book.issues[g.n] ? g : null; };
-export function resume() { const g = canResume(); if (!g) return false; reset(); G = blank(g.n); G.news = g.news; G.due = g.due; D = deal(g.d); Object.assign(G, { b: g.b.map(i => (i ? tile(i) : null)), hand: g.h.map(i => (i ? tile(i) : null)), score: g.s, step: g.k, log: g.l, top: g.t, orders: g.o || [] }); if (!D.order) D.newOrder(ids(), hids()); paint(); G.log.slice(-14).forEach(l => log(l.slice(1), l[0], false)); startHint(); return true; }
+export function resume() { const g = canResume(); if (!g) return false; reset(); G = blank(g.n); G.news = g.news; G.due = g.due; D = deal(g.d); Object.assign(G, { b: g.b.map(i => (i ? tile(i) : null)), hand: g.h.map(i => (i ? tile(i) : null)), score: g.s, step: g.k, log: g.l, top: g.t, orders: g.o || [], ms: g.ms || 0, at: g.at || [g.k, 0], cur: D.order }); if (!D.order) D.newOrder(ids(), hids()); paint(); G.log.slice(-14).forEach(l => log(l.slice(1), l[0], false)); startHint(); return true; }
 export const load = g => { st.S.game = { ...g, v: VER() }; return resume(); };
 /** 从别的页面回到版面，重新量一遍 */
 export function show() { if (!G || document.body.dataset.p !== 'play') return; size(); best(); order(); plates(); draw(); drawHand(G.fresh ? -2 : -1); G.fresh = 0; if (G.tut) { if (G.tut > 1 || G.step) coach(); } else startHint(); }
 export const running = () => !!G && !G.over;
 export function quit() { if (G && !G.over) { G.over = true; end(); } }
-function end() { if (G.done) return; G.done = 1; stopHint(); st.S.plays++; st.S.game = null; st.flush(); snd.sfx('page', .6); onEnd({ n: G.n, score: G.score, top: G.top, log: G.log, orders: G.orders, news: G.news, step: G.step }); }
-export function setup(cb) { T = book.tiles; onEnd = cb; board = $('board'); handEl = $('hand'); bed = $('bed'); fx = $('fx'); hands(); document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('contextmenu', e => { if (e.target.closest('.bed')) e.preventDefault(); }); }
+function end() { if (G.done) return; G.done = 1; stopHint(); st.S.plays++; st.S.game = null; st.flush(); const W = G.log.flatMap(l => l.slice(1)); if (G.step) st.note({ t: Date.now(), n: G.n, s: G.score, k: G.step, ms: Math.round(G.ms), v: st.S.vocab, u: new Set(W.map(w => w[0])).size, f: W.filter(w => w[3]).length, o: G.orders.map(([w, , ...x]) => [w, ...x]) }); snd.sfx('page', .6); onEnd({ n: G.n, score: G.score, top: G.top, log: G.log, orders: G.orders, news: G.news, step: G.step }); }
+export function setup(cb, done) { T = book.tiles; onEnd = cb; onTaught = done; board = $('board'); handEl = $('hand'); bed = $('bed'); fx = $('fx'); hands(); document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('contextmenu', e => { if (e.target.closest('.bed')) e.preventDefault(); }); }
 export const debug = { put, ink, order, expire, lit: () => lit(ids()), groups: () => groups(lit(ids())), scoreOf: b => groups(lit(b)).reduce((s, g) => s + worth(g.L, meet(g.L)), 0), end, draw, get U() { return U; } };

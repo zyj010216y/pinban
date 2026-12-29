@@ -1,12 +1,12 @@
 // 发字：一版只用这一期的词根。手边常备几个，前后缀按“跟这几个词根能拼出多少词”来发，没印过的词多给机会；隔一阵换一个词根。开头手松，越往后越紧。
-export const DEAL = { k0: 3, k1: 7, grow: 20, use0: .78, use1: .04, warm: 8, ramp: 46, ext: .6, cap0: 6000, cap1: 16000, life: 7, mix: [.34, .33, .33], order: 12, help: .5, far: .75, fresh: 2.5, review: .4, vocab: 4500, rich: 14, base: .7, lean: .3, loose: 3, floor: 5, times: 2, gap: [7, 12] };
-/** set: { roots 这一期的词根, words 这一期的词, got 印过的词, due 到日子该复习的词, news 开印前刚看过的新词 }，后四个是 Set 或数组 */
+export const DEAL = { k0: 3, k1: 7, grow: 20, use0: .78, use1: .04, warm: 8, ramp: 46, ext: .6, cap0: 6000, cap1: 8000, life: 7, mix: [.34, .33, .33], order: 12, help: .5, far: .75, fresh: 4, review: .4, vocab: 4500, rich: 14, keen: 1, base: .7, lean: .3, loose: 3, floor: 5, times: 2, gap: [7, 12] };
+/** set: { roots 这一期的词根, words 这一期的词, got 印过的词, due 到日子该复习的词, news 开印前刚看过的新词, skip 自己说会的，不再要 }，后几个是 Set 或数组 */
 export function makeDealer(book, rand, set, opt = {}, from = null) {
-  const O = { ...DEAL, ...opt }, T = book.tiles, W = book.words, aim = new Set(set.words), got = new Set(set.got), due = [...(set.due || [])], news = [...(set.news || [])], newR = r => news.some(i => !done.has(i) && W[i].keys[0].ids.includes(r)); let step = from ? from.step : 0, order = from ? from.order : null, memo = null; const active = from ? from.active.slice() : [], used = new Map(from ? from.used : []), past = from ? from.past.slice() : [], done = new Set(from ? from.done : []), again = (from?.again || []).map(x => x.slice()), tries = new Map(from?.tries || []);
+  const O = { ...DEAL, ...opt }, T = book.tiles, W = book.words, aim = new Set(set.words), got = new Set(set.got), skip = new Set(set.skip), due = [...(set.due || [])], news = [...(set.news || [])], newR = r => news.some(i => !done.has(i) && W[i].keys[0].ids.includes(r)); let step = from ? from.step : 0, order = from ? from.order : null, memo = null; const active = from ? from.active.slice() : [], used = new Map(from ? from.used : []), past = from ? from.past.slice() : [], done = new Set(from ? from.done : []), again = (from?.again || []).map(x => x.slice()), tries = new Map(from?.tries || []);
   /** 返单：刚认的词一局里要考两回，隔一阵再要一次；没交上的看过答案，很快再来 */
   const back = (i, gap, most) => { if ((tries.get(i) || 0) < most && !again.some(x => x[0] === i)) again.push([i, step + gap]); };
   const at = () => Math.min(1, Math.max(0, step - O.warm) / O.ramp), rank = () => O.cap0 + (O.cap1 - O.cap0) * at(), kBase = () => Math.min(O.k1, O.k0 + Math.floor(step / O.grow)), kNow = () => kBase() + extra, gw = r => (r < O.vocab * .5 ? 1 : r < O.vocab ? .75 : r < O.vocab * 2 ? .4 : .2);
-  const val = i => gw(W[i].r) * (aim.has(i) && !got.has(i) ? O.fresh : 1), ok = i => aim.has(i) || !W[i].x && W[i].r <= rank();
+  const val = i => (aim.has(i) && !got.has(i) ? O.fresh * Math.max(O.keen, gw(W[i].r)) : gw(W[i].r)), ok = i => aim.has(i) || !W[i].x && W[i].r <= rank();
   const pick = (a, w) => { let s = 0; for (const x of a) s += w(x); let x = rand() * s; for (const y of a) { x -= w(y); if (x <= 0) return y; } return a[a.length - 1]; };
   const fam = r => (book.byRoot.get(r) || []).filter(o => ok(o.i)), left = r => (book.byRoot.get(r) || []).filter(o => aim.has(o.i) && !got.has(o.i)).length;
   // 大词根：能拼的常用词多。每版总有几个打底，这一期不够就从全部大词根里借，借来的正好复习
@@ -31,7 +31,7 @@ export function makeDealer(book, rand, set, opt = {}, from = null) {
   /** 出一张新订单，只给中文。一半是到日子该复习的旧词，一半是这一期还没印过的 */
   function newOrder(b, hand) { const seen = new Set(b.concat(hand)), on = new Set(); for (let j = 0; j < 4; j++) { for (const x of book.line(b[j * 4], b[j * 4 + 1], b[j * 4 + 2], b[j * 4 + 3])) on.add(x.o.i); for (const x of book.line(b[j], b[j + 4], b[j + 8], b[j + 12])) on.add(x.o.i); }
     const all = active.flatMap(r => fam(r)), zh = new Map(); for (const o of all) { const w = W[o.i]; if (!zh.has(w.zh)) zh.set(w.zh, new Set()); zh.get(w.zh).add(o.i); } // 中文撞车的、已经亮着的不出
-    const free = i => !done.has(i) && !on.has(i) && !W[i].x && W[i].keys[0].n < 4 && (!order || order.i !== i), hold = i => W[i].keys[0].ids.filter(x => seen.has(x)).length;
+    const free = i => !done.has(i) && !skip.has(i) && !on.has(i) && !W[i].x && W[i].keys[0].n < 4 && (!order || order.i !== i), hold = i => W[i].keys[0].ids.filter(x => seen.has(x)).length;
     // 刚看过的新词和到日子的旧词轮着来；手边够得着的优先
     const ask = (L, old) => { const a = L.filter(free); return a.length ? put(pick(a.slice(0, 40), i => (1 + hold(i)) * (near(i, b, hand) ? 3 : 1)), old) : null; };
     const put = (i, old) => { tries.set(i, (tries.get(i) || 0) + 1); return (order = { i, left: O.order, old, far: near(i, b, hand) ? 0 : 1 }); }, ripe = again.filter(x => x[1] <= step && !on.has(x[0]) && (!order || order.i !== x[0])).sort((x, y) => x[1] - y[1])[0]; if (ripe) { again.splice(again.indexOf(ripe), 1); return put(ripe[0], 2); }

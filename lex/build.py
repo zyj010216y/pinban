@@ -142,6 +142,16 @@ for w,u,q in rows('us.tsv'):
     a=list(ROW.pop(w))
     if u not in ROW: a[0]=u if a[0]==w else a[0]; a[1]=q; a[6]=re.sub('(?i)('+w[0]+')'+w[1:],lambda m:m.group(1)+u[1:],a[6]); ROW[u]=a
     ALT.setdefault(u,[]).append(w)
+# 外贸词（trade.tsv）：中文写行里的说法，词性跟着改；例句由 tools/detail.mjs 取用
+if not TRY:
+    for l in open('trade.tsv',encoding='utf-8'):
+        a=l.rstrip('\n').split('\t')
+        if l[0]=='#' or len(a)<4: continue
+        if a[0] not in ROW: print('外贸词不在词表里',a[0]); continue
+        if a[1]!='-':
+            z=a[1].split(':')
+            if len(z)>1: ROW[a[0]][2]=z[0]
+            ROW[a[0]][3]=z[-1]
 use={}; seqs={}; bad=[]
 for w,a in ROW.items():
     q=parse(a[1]); r=align(w,q) if q else None

@@ -14,5 +14,7 @@ export const detail = async i => { try { return (await details(homeOf(i)))[book.
 /** 每块在这个词里是什么意思：in 有时是“里”，有时是“不”；后缀看整个词的词性 */
 const LONG = { 名: '变名词', 动: '变动词', 形: '变形容词', 副: '变副词' };
 export function sense(o, j) { const z = o.ks[j] === 's' ? tailOf(book, o, j) : o.zs[j]; return LONG[z] || z; }
-/** 第 n 期叫什么：卷一 · 第三期 */
-export const VOL = ['卷一', '卷二', '卷三', '卷四', '卷五', '卷六'], volOf = n => { const L = book.issues, k = L[n].lv; return [k, L.filter(x => x.lv === k).indexOf(L[n])]; }; const NUM = '〇一二三四五六七八九', han = n => (n < 10 ? NUM[n] : n < 20 ? '十' + (n % 10 ? NUM[n % 10] : '') : NUM[Math.floor(n / 10)] + '十' + (n % 10 ? NUM[n % 10] : '')); export const titleOf = n => { const [k, j] = volOf(n); return `${VOL[k]} · 第${han(j + 1)}期`; };
+/** 排了期的词才派单、才复习；没排期的（生僻词）拼出来照样亮、照样记，但是不考 */
+export const sched = i => book.issueOf(i) !== undefined;
+/** 第 n 期叫什么：外贸 · 第三期、卷一 · 第三期 */
+export const VOL = ['外贸', '卷一', '卷二', '卷三', '卷四', '卷五'], FULL = ['一张单子从头走到尾', '最常用的', '常用，第二档', '常用，第三档', '常用，第四档', '常用里偏生的'], volOf = n => { const L = book.issues, k = L[n].lv; return [k, L.filter(x => x.lv === k).indexOf(L[n])]; }; const NUM = '〇一二三四五六七八九', han = n => (n < 10 ? NUM[n] : n < 20 ? '十' + (n % 10 ? NUM[n % 10] : '') : NUM[Math.floor(n / 10)] + '十' + (n % 10 ? NUM[n % 10] : '')); export const titleOf = n => { const [k, j] = volOf(n); return `${VOL[k]} · 第${han(j + 1)}期`; };
