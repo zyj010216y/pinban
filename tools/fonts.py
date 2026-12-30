@@ -47,6 +47,8 @@ face = lambda fam, name, w, ur='': css.append(f'@font-face{{font-family:"{fam}";
 J = 'chill-jinshu-mincho-b2-soft/ChillJinshuMinchoB2Soft'
 for i, cs in enumerate(slices): make(J + 'Bold.otf', 'PB Song', f'PBSong-{i}', set(cs), False); face('PB Song', f'PBSong-{i}', 700, rng(cs))
 make(J + 'ExtraBold.otf', 'PB Head', 'PBHead', set('拼版号外停印'), False); face('PB Head', 'PBHead', 800)
+# 当锚用的大汉字，单独一套，免得和标题里的字粗细不齐
+import re; ZI = set(''.join(re.findall(r"'([\u4e00-\u9fff])'", open(R + '/src/zi.js', encoding='utf-8').read()))); make(J + 'ExtraBold.otf', 'PB Zi', 'PBZi', ZI, False); face('PB Zi', 'PBZi', 800)
 for i, cs in enumerate(slicef): make('zhuque-fangsong/ZhuqueFangsong-Regular.ttf', 'PB Fang', f'PBFang-{i}', set(cs), False); face('PB Fang', f'PBFang-{i}', 400, rng(cs))
 AB = set(map(chr, range(0x20, 0x7F))) | set('×·–—’‘“”')
 # 音标用仿宋里自带的那套，长音符它没有，拿冒号顶上
