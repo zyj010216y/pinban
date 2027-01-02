@@ -61,6 +61,7 @@ node tools/build.mjs --serve
 | `python3 lex/build.py` | 把 `lex/out`、`lex/fix` 里写好的词合成词表；外贸词的中文和例句在 `lex/trade.tsv` |
 | `node tools/issues.mjs` | 编期：头十二期照 `lex/trade.tsv`，后面按词根自动编 |
 | `node tools/ju.mjs sheet 3` | 看第 3 期的小剧：末格拼成一张；`strip 词` 看一出怎么动，`check 3` 查有没有漏的、坏的 |
+| `node test/walk.mjs 1,5,10 390x664` | 在真浏览器里把这几期走一遍，从图版走到收场认词；加 `safari` 用 Mac 自带的 Safari 内核 |
 | `node tools/art.mjs icons.json` | 从 game-icons 的图标集里抽出用到的图形 |
 | `node tools/cut.mjs` | 给每个词配画：哪块字用什么图、怎么动，写在 `lex/cut/` |
 | `node tools/detail.mjs` | 每个词的细节，按期分片 |
