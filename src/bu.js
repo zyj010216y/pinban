@@ -4,7 +4,7 @@ const HOLD = 2900; let L = null; // L：正在讲的这一家
 const mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]), lat = s => esc(s).replace(/[A-Za-z]+/g, '<i class="en">$&</i>');
 const wordsOf = B => B.ws.map(w => book.find(w)).filter(Boolean), one = (z, k = 'stamp') => ({ a: [{ f: '', z, k }], p: [], s: [], z: '', zk: '' });
 /** 这个词演哪一幕：词根换成大汉字，前缀那一笔红的照旧 */
-const act = (B, w) => { const s = film.scene(w.i), Z = B.own?.[w.w] || [B.z], m = B.mv?.[w.w]; return { ...one(''), a: Z.map(z => ({ f: '', z, q: Z.length > 1 ? .88 : 1, k: Z.length > 1 ? 'stamp' : s?.a.at(-1)?.k || 'stamp' })), p: m ? [m] : s?.p || [] }; };
+const act = (B, w) => { const s = film.split(w.i), Z = B.own?.[w.w] || [B.z], m = B.mv?.[w.w]; return { ...one(''), a: Z.map(z => ({ f: '', z, q: Z.length > 1 ? .88 : 1, k: Z.length > 1 ? 'stamp' : s?.a.at(-1)?.k || 'stamp' })), p: m ? [m] : s?.p || [] }; };
 const inked = B => Promise.all([document.fonts?.load('800 56px "PB Zi"', zisOf(B).join('')).catch(() => {}), film.loadCut(), loadWhy()]);
 const hd = (z, r, back) => `<header class="hd"><button type="button" data-go="${back}">${back === 'home' ? '头版' : '说文'}</button><h1>${z}</h1><i class="sw-n">${r}</i></header>`, zhOf = w => w.zh.split('、')[0];
 

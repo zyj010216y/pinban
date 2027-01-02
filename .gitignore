@@ -9,3 +9,4 @@ lex/ex/*.in.tsv
 lex/faces/*
 !lex/faces/*.fix.tsv
 lex/left.txt
+.ju/
